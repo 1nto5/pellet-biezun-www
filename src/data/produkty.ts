@@ -13,6 +13,7 @@
 export const nazwyProduktow = {
   hiton: "Pellet HITON",
   wielbark: "Wood Pellets IKEA Wielbark",
+  lava: "Pellet LAVA",
 } as const;
 
 export type ProduktId = keyof typeof nazwyProduktow;

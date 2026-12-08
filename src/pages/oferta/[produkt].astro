@@ -37,7 +37,7 @@ const maWymagania = p.parametry.some((x) => x.wymaganie);
  * The questions that name this product. By the brand alone, not the full
  * name: "Co zrobić z popiołem?" speaks of "pelletu HITON".
  */
-const marka: Record<ProduktDane["id"], RegExp> = { hiton: /hiton/i, wielbark: /wielbark/i };
+const marka: Record<ProduktDane["id"], RegExp> = { hiton: /hiton/i, wielbark: /wielbark/i, lava: /lava/i };
 const pytania = faq.filter((f) => marka[p.id].test(`${f.q} ${f.a}`));
 
 /**
