@@ -581,11 +581,10 @@ const webSite = {
   }
   @media (min-width: 64rem) and (orientation: landscape) {
     .produkty-lista {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
     }
-    /* Two cards a row leave each at least 13rem for the text from 64rem,
-       with the sticker beside them: the price keeps its one line. */
+    /* The three cards in one row, beside the sticker. */
     .produkt {
       grid-template-columns: 4rem minmax(0, 1fr);
       align-items: start;
@@ -601,7 +600,7 @@ const webSite = {
     .produkt-cena {
       font-size: 1.1rem;
     }
-    /* The two cards fit beside the sticker at every width here, so it is a
+    /* The cards fit beside the sticker at every width here, so it is a
        disc in its own column at the frame's right end and covers no card;
        it pokes out over the frame's corner, as if stuck on it. Narrower, it
        stays the tag under the cards. */

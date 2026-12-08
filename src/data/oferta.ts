@@ -3,9 +3,11 @@
  * the local pages, the choices in the order form and llms.txt all read this
  * list. Prices live here and nowhere else; a page only prints them.
  *
- * Prices are the client's own, as of `cenyZDnia`: both products per pallet,
- * per tonne and per 15 kg bag from the client's handwritten price list valid
- * from 2026-11-17.
+ * Prices are the client's own, as of `cenyZDnia`: HITON and Wielbark per
+ * pallet, per tonne and per 15 kg bag from the client's handwritten price list
+ * valid from 2026-11-17; LAVA from the client's message of 2026-12-07, when
+ * it came back into the offer. The pages give one date, the latest: the
+ * other prices still held on it.
  * Whether they include VAT is not known, so no page says "brutto"
  * or "z VAT".
  *
@@ -23,12 +25,13 @@ import hitonZdjecie from "../assets/produkty/hiton.jpg";
 import hitonPaleta from "../assets/produkty/hiton-paleta.jpg";
 import wielbarkZdjecie from "../assets/produkty/wielbark.jpg";
 import wielbarkPaleta from "../assets/produkty/wielbark-paleta.jpg";
+import lavaZdjecie from "../assets/produkty/lava.jpg";
 import { nazwyProduktow, type ProduktId } from "./produkty";
 import { href } from "../lib/url";
 
 /** The date the client gave the prices for. */
 // TODO(produkcja): ask the client whether the prices include VAT.
-export const cenyZDnia = "17.11.2026";
+export const cenyZDnia = "07.12.2026";
 
 export interface Parametr {
   nazwa: string;
@@ -171,6 +174,34 @@ export const produkty: Produkt[] = [
       "28-magazyn-rzad-palet",
     ],
     paleta: { src: wielbarkPaleta, alt: "Paleta worków Wood Pellets 15 kg owinięta folią" },
+  },
+  {
+    // Back in the offer at the client's request of 2026-12-07 (dropped on
+    // 2026-10-12). Neither the bag nor the ad names a certificate, and the
+    // producer comes only from the ad, so the pages name neither.
+    id: "lava",
+    slug: "pellet-lava",
+    naglowek: "Pellet LAVA",
+    opisStrony: { poczatek: "Pellet opałowy LAVA", wyroznik: "Sosna i świerk, parametry producenta" },
+    nazwa: nazwyProduktow.lava,
+    marka: "LAVA",
+    podtytul: "Pellet drzewny z sosny i świerku, średnica 6\u00a0mm",
+    opis: "Pellet z drewna sosnowego i świerkowego. Na czerwonym worku jest napis „LAVA Premium Pellets”.",
+    workiKg: 15,
+    workowNaPalecie: 65,
+    kgNaPalecie: 975,
+    cenaPaleta: 1700,
+    cenaTona: 1744,
+    cenaWorek: 26.5,
+    parametry: [
+      { nazwa: "Wartość opałowa", wartosc: "≥ 4,6 kWh/kg" },
+      { nazwa: "Popiół", wartosc: "≤ 0,70%" },
+      { nazwa: "Średnica", wartosc: "6 mm" },
+      { nazwa: "Topliwość popiołu", wartosc: "≥ 1200 °C" },
+    ],
+    zrodloParametrow: "dane producenta z worka.",
+    zdjecie: { src: lavaZdjecie, alt: "Worek pelletu LAVA 15 kg" },
+    galeria: [],
   },
 ];
 
