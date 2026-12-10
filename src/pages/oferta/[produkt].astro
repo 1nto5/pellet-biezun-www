@@ -65,8 +65,8 @@ const produktLd = {
       referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "paleta" },
     },
     itemCondition: "https://schema.org/NewCondition",
-    // In stock: the owner's decision of 2026-10-25.
-    availability: "https://schema.org/InStock",
+    // In stock (the owner's decision of 2026-10-25) unless sold out.
+    availability: `https://schema.org/${p.wyprzedany ? "SoldOut" : "InStock"}`,
     seller: { "@id": firmaId },
   },
 };

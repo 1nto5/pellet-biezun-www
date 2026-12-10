@@ -96,6 +96,8 @@ export interface Produkt {
   galeria: string[];
   /** The whole pallet as it leaves the warehouse: the client's photo, cut out of its background. The offer page and the product pages show it, small, beside the price. */
   paleta?: Zdjecie;
+  /** Sold out: the pages still show it, greyed out under a "Wyprzedane" stamp, with no way to order it. */
+  wyprzedany?: boolean;
 }
 
 export const produkty: Produkt[] = [
@@ -202,8 +204,17 @@ export const produkty: Produkt[] = [
     zrodloParametrow: "dane producenta z worka.",
     zdjecie: { src: lavaZdjecie, alt: "Worek pelletu LAVA 15 kg" },
     galeria: [],
+    // Sold out, the client's message of 2026-12-10.
+    wyprzedany: true,
   },
 ];
+
+/**
+ * What can be ordered now: the order form, the price range, the FAQ and the
+ * bags for sale leave a sold-out product out. The offer and the home page
+ * still show it, greyed out under its stamp.
+ */
+export const wSprzedazy = produkty.filter((p) => !p.wyprzedany);
 
 /** "/oferta/pellet-hiton/": the product's own page, with the site's base. */
 export const produktHref = (p: Produkt) => href(`/oferta/${p.slug}/`);
@@ -279,7 +290,7 @@ export function cenaLabel(p: Produkt): string {
  */
 export function naWorki(): { nazwy: string; cena: string }[] {
   const grupy = new Map<string, string[]>();
-  for (const p of produkty) {
+  for (const p of wSprzedazy) {
     if (!p.cenaWorek) continue;
     const cena = `${kwota(p.cenaWorek)}\u00a0zł za worek ${p.workiKg} kg`;
     grupy.set(cena, [...(grupy.get(cena) ?? []), p.nazwa]);

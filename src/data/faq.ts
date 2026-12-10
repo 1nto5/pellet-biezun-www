@@ -8,14 +8,14 @@
  * that have a bag price. Prices live in `oferta.ts` and are only printed here.
  */
 import { firma, addressLine } from "./firma";
-import { produkty, paletaLabel, certyfikatZNazwa, naWorki } from "./oferta";
+import { wSprzedazy, paletaLabel, certyfikatZNazwa, naWorki } from "./oferta";
 import { ZASADA_DOSTAWY } from "./miejsca";
 import { BEZ_ZALICZEK } from "./zaliczki";
 
 export const faq: { q: string; a: string }[] = [
   {
     q: "Ile worków jest na palecie?",
-    a: `${produkty.map((p) => `${p.nazwa}: ${paletaLabel(p)}`).join(". ")}.`,
+    a: `${wSprzedazy.map((p) => `${p.nazwa}: ${paletaLabel(p)}`).join(". ")}.`,
   },
   ...(naWorki().length > 0
     ? [
@@ -45,7 +45,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Jakie certyfikaty ma pellet?",
-    a: produkty.flatMap((p) => certyfikatZNazwa(p) ?? []).join(" "),
+    a: wSprzedazy.flatMap((p) => certyfikatZNazwa(p) ?? []).join(" "),
   },
   {
     q: "Do jakich kotłów nadaje się ten pellet?",
