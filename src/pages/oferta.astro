@@ -21,6 +21,23 @@ function zawartoscStrony(p: (typeof produkty)[number]): string {
   return czesci.length < 2 ? czesci.join("") : `${czesci.slice(0, -1).join(", ")} i ${czesci.at(-1)}`;
 }
 
+/**
+ * The products as a list of links to their own pages, which carry the
+ * `Product` data with the price: this page names what is on offer and where
+ * each product's facts are.
+ */
+const listaProduktow = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Pellet w ofercie",
+  itemListElement: produkty.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: p.nazwa,
+    url: new URL(produktHref(p), Astro.site).toString(),
+  })),
+};
+
 /** Each vehicle with its width as a share of a full row (`dl`). */
 const auta = flota.map((f) => ({ ...f, dl: udzial(f) }));
 ---
@@ -28,6 +45,7 @@ const auta = flota.map((f) => ({ ...f, dl: udzial(f) }));
 <Base
   title="Wood Pellets IKEA Wielbark, Pellet HITON i Pellet LAVA"
   description={opisOferty()}
+  jsonLd={[listaProduktow]}
 >
   <PageShell>
     <PageHeader
