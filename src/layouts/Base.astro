@@ -68,7 +68,8 @@ const localBusiness = {
   image: firmaOgUrl.toString(),
   telephone: firma.phone.href.replace("tel:", ""),
   email: firma.email,
-  taxID: firma.nip,
+  // Digits alone: the dashes are only how Polish prints the number.
+  taxID: firma.nip?.replace(/\D/g, ""),
   priceRange: `${najtaniej === najdrozej ? najtaniej : `${najtaniej}–${najdrozej}`} zł za paletę`,
   address: {
     "@type": "PostalAddress",
