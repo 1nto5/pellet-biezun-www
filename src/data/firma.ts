@@ -48,9 +48,11 @@ export const firma = {
   /** The registered name, for the privacy policy and the footer. */
   // TODO(produkcja): the name on OLX; confirm it is the registered one.
   legalName: "Anna Bruzda Sprzedaż Hurtowa i Detaliczna",
-  /** The tax number, after the registered name; shown only once known. */
-  // TODO(produkcja): the client's NIP, written "123-456-78-90".
-  nip: undefined as string | undefined,
+  /**
+   * The tax number, after the registered name. On the VAT white list
+   * (2026-10-05); the owner confirmed it on 2026-12-10.
+   */
+  nip: "511-008-94-17" as string | undefined,
   description:
     "Pellet opałowy w workach 15 kg. Dowozimy własnymi autami z windą, dostawa gratis. Odbiór w magazynie we Władysławowie.",
   address: {
