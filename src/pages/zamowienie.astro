@@ -4,7 +4,7 @@ import PageShell from "../components/PageShell.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Formularz from "../components/Formularz.astro";
 import { firma } from "../data/firma";
-import { produkty, cenaLabel, naWorki } from "../data/oferta";
+import { wSprzedazy, cenaLabel, naWorki } from "../data/oferta";
 import { miejsca } from "../data/miejsca";
 import { BEZ_ZALICZEK } from "../data/zaliczki";
 
@@ -31,7 +31,7 @@ import { BEZ_ZALICZEK } from "../data/zaliczki";
             <fieldset class="wybory">
               <legend>Produkt <span class="req" aria-hidden="true">*</span></legend>
               {
-                produkty.map((p, i) => (
+                wSprzedazy.map((p, i) => (
                   <label class="input wybor">
                     <input type="radio" name="produkt" value={p.id} required checked={i === 0} />
                     <span>{p.nazwa} ({cenaLabel(p)})</span>

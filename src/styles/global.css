@@ -899,6 +899,31 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
   transform: skewX(-14deg);
 }
 
+/* "Wyprzedane": a red rubber stamp, slanted, across a sold-out product
+   (`wyprzedany` in oferta.ts). Its box sets it over the middle of the
+   nearest positioned parent; the product under it is greyed out. */
+.pieczatka {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  padding: 0.25em 0.6em 0.1em;
+  border: 0.18em solid var(--color-red);
+  border-radius: 0.3em;
+  background: var(--color-white);
+  color: var(--color-red);
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  box-shadow: 0 0.15em 0.4em rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
 /* ---------------------------------------------------------------------------
    Direction boards that link somewhere: one town per board, the whole board
    is the link. Used on the home page, the map page and the local pages.

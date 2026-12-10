@@ -15,7 +15,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { firma, firmaId } from "../data/firma";
 import { miejsca } from "../data/miejsca";
-import { produkty } from "../data/oferta";
+import { wSprzedazy } from "../data/oferta";
 import { breadcrumbsFor } from "../data/nav";
 import { przedStartem } from "../data/strona";
 import { isPreview } from "../lib/env";
@@ -55,7 +55,7 @@ const ogAlt = podglad?.alt ?? `Samochody ${firma.name}: dwie czerwone ciężaró
 
 const home = absoluteUrl("/");
 const zMiastami = [href("/"), href("/mapa-dystrybucji/")].includes(Astro.url.pathname);
-const cenyPalet = produkty.map((p) => p.cenaPaleta);
+const cenyPalet = wSprzedazy.map((p) => p.cenaPaleta);
 const [najtaniej, najdrozej] = [Math.min(...cenyPalet), Math.max(...cenyPalet)];
 const localBusiness = {
   "@context": "https://schema.org",

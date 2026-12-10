@@ -22,8 +22,9 @@ interface Props extends HTMLAttributes<"section"> {
 const { produkt: p, pierwszy = false, class: className, ...attrs } = Astro.props;
 ---
 
-<section class:list={["produkt-sekcja", className]} {...attrs}>
+<section class:list={["produkt-sekcja", p.wyprzedany && "wyprzedany", className]} {...attrs}>
   <div class="produkt-zdjecia" data-ruch-grupa>
+    {p.wyprzedany && <p class="pieczatka">Wyprzedane</p>}
     <span class="produkt-foto">
       <Image
         src={p.zdjecie.src}
@@ -44,7 +45,7 @@ const { produkt: p, pierwszy = false, class: className, ...attrs } = Astro.props
 
     {/* The packed pallet beside its price on the yellow tag; under the
         tag the bag, then the tonne, then what is on a pallet. */}
-    <div class="produkt-ceny mt-6">
+    <div class="produkt-ceny wyszarz mt-6">
       {p.paleta && (
         <span class="produkt-paleta">
           <Image
@@ -65,11 +66,15 @@ const { produkt: p, pierwszy = false, class: className, ...attrs } = Astro.props
         <p class="mt-4 font-semibold">Paleta: {paletaLabel(p)}</p>
       </div>
     </div>
-    <div class="mt-6">
-      <Button href={`${orderLink.href}?produkt=${p.id}`} variant="secondary">
-        Zamów ten pellet<span class="sr-only">: {p.nazwa}</span>
-      </Button>
-    </div>
+    {p.wyprzedany ? (
+      <p class="mt-6 text-lg font-bold">Ten pellet jest wyprzedany.</p>
+    ) : (
+      <div class="mt-6">
+        <Button href={`${orderLink.href}?produkt=${p.id}`} variant="secondary">
+          Zamów ten pellet<span class="sr-only">: {p.nazwa}</span>
+        </Button>
+      </div>
+    )}
 
     <p class="mt-6 max-w-prose">{p.opis}</p>
     {p.certyfikat && <p class="mt-4 max-w-prose">{p.certyfikat}</p>}
@@ -92,7 +97,16 @@ const { produkt: p, pierwszy = false, class: className, ...attrs } = Astro.props
   /* On a phone the bag stays small enough that its name and price show on
      the first screen with it. */
   .produkt-zdjecia {
+    position: relative;
     max-width: 15rem;
+  }
+  .wyprzedany .produkt-foto,
+  .wyprzedany .wyszarz {
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+  .produkt-zdjecia .pieczatka {
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
   }
   @media (min-width: 64rem) {
     .produkt-zdjecia {

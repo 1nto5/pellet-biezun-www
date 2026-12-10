@@ -83,7 +83,8 @@ const webSite = {
             // After the pallet price on its tag: the bag, then the tonne.
             const inne = cenyLabel(p).slice(1);
             return (
-              <li class="produkt">
+              <li class:list={["produkt", p.wyprzedany && "wyprzedany"]}>
+                {p.wyprzedany && <p class="pieczatka">Wyprzedane</p>}
                 <span class="produkt-foto">
                   <Image
                     src={p.zdjecie.src}
@@ -543,6 +544,17 @@ const webSite = {
   .produkt + .produkt {
     padding-top: 1.1rem;
     border-top: 2px solid var(--color-yellow);
+  }
+  /* Sold out: the card greyed out under the stamp (global.css). */
+  .wyprzedany {
+    position: relative;
+  }
+  .wyprzedany > :not(.pieczatka) {
+    filter: grayscale(1);
+    opacity: 0.4;
+  }
+  .wyprzedany .pieczatka {
+    font-size: 1.4rem;
   }
   .produkt-opis {
     display: flex;

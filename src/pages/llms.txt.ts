@@ -43,6 +43,7 @@ export const GET: APIRoute = ({ site }) => {
     ...produkty.flatMap((p) => [
       `### ${p.nazwa}`,
       "",
+      ...(p.wyprzedany ? ["Wyprzedany, obecnie niedostępny."] : []),
       `${p.podtytul}. ${p.opis}`,
       `Paleta: ${paletaLabel(p)}. Cena: ${cenyLabel(p).join(", ")}.`,
       ...(p.certyfikat ? [p.certyfikat] : []),
