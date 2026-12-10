@@ -24,7 +24,7 @@ import {
   poDrodze,
   type MiejsceZPodstrona,
 } from "../../data/miejsca";
-import { produkty, produktHref, cenyLabel, paletaLabel, cenyZDnia } from "../../data/oferta";
+import { produkty, produktHref, cenyLabel, paletaLabel, cenyZDnia, cenaOd } from "../../data/oferta";
 import { distanceKm } from "../../lib/geo";
 import { maPodstrone, nazwaWlasna, pelnaNazwa } from "../../lib/miejsce";
 import { absoluteUrl } from "../../lib/url";
@@ -54,7 +54,11 @@ const okolica = miejsca
   .filter((m) => m.nazwa !== miejsce.nazwa && distanceKm(miejsce.geo, m.geo) <= OKOLICA_KM)
   .sort((a, b) => odlegloscKm(a) - odlegloscKm(b));
 
-const lead = `Dowozimy pellet ${doM} i okolic.`;
+// The lowest pallet price stands next to the town's name in the lead, the
+// description and one whole sentence under "Ceny": an answer about pellet in
+// this town can then quote the price with it, not only the delivery.
+const od = cenaOd();
+const lead = `Dowozimy pellet ${doM} i okolic. Paleta od ${od} zł, dostawa gratis.`;
 
 // The delivery to this town as a service of the company (Base.astro), so the
 // town is named in the structured data too, as on the page.
@@ -75,7 +79,7 @@ const usluga = {
 
 <Base
   title={`Pellet ${w} z dostawą`}
-  description={`Pellet drzewny w workach 15 kg ${doM}, ${km} km od magazynu pod Bieżuniem. Dostawa gratis własnymi autami, rozładunek windą. Ceny i odbiór w magazynie.`}
+  description={`Pellet drzewny w workach 15 kg ${doM}, od ${od} zł za paletę z dostawą gratis. ${km} km od magazynu pod Bieżuniem, własne auta z windą.`}
   jsonLd={[usluga]}
 >
   <PageShell>
@@ -107,11 +111,12 @@ const usluga = {
         }
 
         <h2>Ceny</h2>
+        <p>Paleta pelletu z dostawą {doM} kosztuje od {od} zł.</p>
         <ul>
           {
             produkty.map((p) => (
               <li>
-                <a href={produktHref(p)}>{p.nazwa}</a>: <strong>{cenyLabel(p).join(", ")}</strong> ({paletaLabel(p)})
+                <a href={produktHref(p)}>{p.nazwa}</a>: <strong>{cenyLabel(p).join(", ")}</strong> ({paletaLabel(p)}){p.wyprzedany && ". Wyprzedany."}
               </li>
             ))
           }

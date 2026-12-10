@@ -248,15 +248,27 @@ function workiWspolne(): number | undefined {
  */
 export function opisStronyGlownej(): string {
   const kg = workiWspolne();
-  const od = Math.min(...produkty.map((p) => p.cenaPaleta));
   const worki = kg ? ` w workach ${kg} kg` : "";
-  return `Pellet opałowy${worki}, od ${kwota(od)} zł za paletę. Dowozimy własnymi autami z windą, dostawa gratis. Odbiór w magazynie we Władysławowie.`;
+  return `Pellet opałowy${worki}, od ${cenaOd()} zł za paletę. Dowozimy własnymi autami z windą, dostawa gratis. Odbiór w magazynie we Władysławowie.`;
 }
 
-/** The offer page's description: "Pellet HITON 2100 zł i Wood Pellets IKEA Wielbark 2350 zł za paletę, w workach 15 kg. Certyfikaty, …". */
+/**
+ * "1800": the lowest pallet price of what can be ordered now, for "od 1800 zł
+ * za paletę" in the descriptions and on the town pages. A sold-out product
+ * does not set it.
+ */
+export function cenaOd(): string {
+  return kwota(Math.min(...wSprzedazy.map((p) => p.cenaPaleta)));
+}
+
+/**
+ * The offer page's description: "Pellet HITON 2100 zł i Wood Pellets IKEA
+ * Wielbark 2350 zł za paletę, w workach 15 kg. Certyfikaty, …". Only what can
+ * be ordered now: a search result must not quote a sold-out product's price.
+ */
 export function opisOferty(): string {
   const kg = workiWspolne();
-  const ceny = wylicz(produkty.map((p) => `${p.nazwa} ${kwota(p.cenaPaleta)} zł`));
+  const ceny = wylicz(wSprzedazy.map((p) => `${p.nazwa} ${kwota(p.cenaPaleta)} zł`));
   const worki = kg ? `, w workach ${kg} kg` : "";
   return `${ceny} za paletę${worki}. Certyfikaty, parametry, dostawa gratis.`;
 }
