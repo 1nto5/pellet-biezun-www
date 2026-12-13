@@ -22,7 +22,7 @@
    inline script in the head), so the layout never jumps when the script
    loads; the script follows whichever version the CSS names in `--droga`.
    Only the sticky stage waits for it, as its size on the first screen
-   (the scale Droga.astro gives `.scena-in`) has to be measured: it fades in
+   (the scale Droga.astro gives `.scena-in`) has to be measured: it shows
    once drawn rather than shrink in view.
    ------------------------------------------------------------------------ */
 
@@ -296,10 +296,14 @@
   display: none;
 }
 /* A moving scene shows once the truck's photo is in (Droga.astro); should
-   the script never say so, after 3 s anyway. */
+   the script never say so, after 3 s anyway. Hidden by visibility, not by
+   an opacity faded in: a precaution. On some reloads the scene stayed blank
+   (sky, road and all) while every check of the page's styles read it as
+   shown; an opacity transition is the one part Chrome plays apart from
+   those styles, in its compositor, and visibility never is. */
 @keyframes droga-pokaz {
   to {
-    opacity: 1;
+    visibility: visible;
   }
 }
 .droga {
@@ -381,12 +385,11 @@
     margin-bottom: 2.5rem;
     --uh: 2;
     --uw: var(--scena-uw);
-    opacity: 0;
-    transition: opacity 0.4s;
+    visibility: hidden;
     animation: droga-pokaz 0s 3s forwards;
   }
   html[data-js] .is-ready .droga-scena {
-    opacity: 1;
+    visibility: visible;
   }
   html[data-js] .droga-scena > .scena {
     height: 100%;
@@ -457,12 +460,11 @@
     /* The truck about 40% of the window's width. */
     --uh: 1.45;
     --uw: 0.667;
-    opacity: 0;
-    transition: opacity 0.3s;
+    visibility: hidden;
     animation: droga-pokaz 0s 3s forwards;
   }
   html[data-js] .is-ready .droga-scena {
-    opacity: 1;
+    visibility: visible;
   }
   html[data-js] .droga-scena > .scena {
     height: 100%;
