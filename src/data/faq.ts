@@ -2,10 +2,11 @@
  * Questions and answers: the FAQ page and its FAQPage JSON-LD. Answers are
  * plain text, because the JSON-LD needs them without markup.
  *
- * Only what the client has confirmed. Payment (beyond "no advance
- * payments", zaliczki.ts), minimum order and delivery times are left out
- * until they are known; single bags only for the products
- * that have a bag price. Prices live in `oferta.ts` and are only printed here.
+ * Only what the client has confirmed: delivery time, payment, the smallest
+ * delivery and the founding year from the client's answers of 2026-12-16
+ * (firma.ts); single bags only for the products that have a bag price.
+ * Card payment, promised "after New Year", is left out until it works.
+ * Prices live in `oferta.ts` and are only printed here.
  */
 import { firma, addressLine } from "./firma";
 import { wSprzedazy, paletaLabel, certyfikatZNazwa, naWorki } from "./oferta";
@@ -23,13 +24,25 @@ export const faq: { q: string; a: string }[] = [
           q: "Czy można kupić pojedyncze worki?",
           a: `${naWorki()
             .map((g) => `${g.nazwy} sprzedajemy też na worki: ${g.cena}`)
-            .join(". ")}. Zadzwoń pod ${firma.phone.label}, a ustalimy odbiór albo dostawę.`,
+            .join(". ")}. Pojedyncze worki można odebrać w magazynie, dowozimy od jednej palety. Zadzwoń pod ${firma.phone.label}.`,
         },
       ]
     : []),
   {
     q: "Ile kosztuje dostawa?",
     a: ZASADA_DOSTAWY,
+  },
+  {
+    q: "Ile czeka się na dostawę?",
+    a: firma.czasDostawy,
+  },
+  {
+    q: "Jakie jest minimalne zamówienie z dostawą?",
+    a: `${firma.minimumDostawy} Mniejsze ilości, także pojedyncze worki, można odebrać w magazynie.`,
+  },
+  {
+    q: "Jak można zapłacić?",
+    a: `${firma.platnosc} ${BEZ_ZALICZEK}`,
   },
   {
     q: "Czy trzeba wpłacić zaliczkę?",
@@ -58,6 +71,10 @@ export const faq: { q: string; a: string }[] = [
   {
     q: "Czy przy większym zamówieniu cena jest niższa?",
     a: "Przy większym zamówieniu cena do negocjacji.",
+  },
+  {
+    q: "Od kiedy działa firma?",
+    a: `Od ${firma.rokZalozenia} roku. Magazyn mamy we Władysławowie pod Bieżuniem.`,
   },
   {
     q: "Co zrobić z popiołem?",

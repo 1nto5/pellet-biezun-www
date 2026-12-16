@@ -78,6 +78,22 @@ export const firma = {
   googleMaps: "https://maps.google.com/?cid=4869671231987334697",
   /** The company's OLX shop, for the footer, the contact page and the JSON-LD `sameAs`. */
   olx: "https://pelletbiezun.olx.pl/home/",
+  /**
+   * The company's Facebook page, for the footer, the contact page and the
+   * JSON-LD `sameAs`; the client confirmed it is theirs on 2026-12-16.
+   */
+  facebook: "https://www.facebook.com/p/Pellet-Bie%C5%BCu%C5%84-61596386664232/",
+  /**
+   * The year the company was founded, the client's answer of 2026-12-16 (the
+   * OLX shop says 2011). It has sold pellet for a few years only.
+   */
+  rokZalozenia: 2001,
+  /** How customers pay, the client's answer of 2026-12-16; never in advance (zaliczki.ts). */
+  platnosc: "Płatność gotówką kierowcy przy dostawie albo przelewem.",
+  /** From an order to the delivery, the client's answer of 2026-12-16. */
+  czasDostawy: "Dostawa trwa zwykle 1–3 dni robocze od zamówienia, czasem dłużej, gdy zamówień jest dużo.",
+  /** The smallest delivery, the client's answer of 2026-12-16. */
+  minimumDostawy: "Dowozimy od jednej palety.",
 };
 
 /** The company's JSON-LD `@id` (Base.astro), for the other JSON-LD objects to point at. */
