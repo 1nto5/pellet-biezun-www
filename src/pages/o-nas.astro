@@ -21,7 +21,7 @@ import { ZASADA_DOSTAWY } from "../data/miejsca";
 
     <div class="prose">
       <p>
-        Specjalizujemy się w sprzedaży wysokiej jakości pelletu drzewnego do ogrzewania domów, budynków gospodarczych i
+        Działamy od {firma.rokZalozenia} roku. Specjalizujemy się w sprzedaży wysokiej jakości pelletu drzewnego do ogrzewania domów, budynków gospodarczych i
         obiektów przemysłowych. Od początku stawiamy na opał przyjazny dla środowiska, ekonomiczny i efektywny.
       </p>
       <p>
@@ -35,7 +35,8 @@ import { ZASADA_DOSTAWY } from "../data/miejsca";
         {produkty.map((p, i) => <>{i > 0 && ", "}<a href={produktHref(p)}>{p.naglowek}</a></>)}.
       </p>
       <p>
-        Pellet dowozimy własnymi samochodami. {ZASADA_DOSTAWY} Współpracujemy z zaufanymi producentami pelletu.
+        Pellet dowozimy własnymi samochodami. {ZASADA_DOSTAWY} {firma.czasDostawy} {firma.minimumDostawy}{" "}
+        {firma.platnosc} Współpracujemy z zaufanymi producentami pelletu.
         Doradzamy też, jaki pellet wybrać i jak go efektywnie używać.
       </p>
 

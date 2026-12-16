@@ -96,8 +96,10 @@ const localBusiness = {
       containedInPlace: { "@type": "AdministrativeArea", name: `województwo ${m.wojewodztwo}` },
     })),
   }),
+  foundingDate: String(firma.rokZalozenia),
+  paymentAccepted: "Gotówka, przelew",
   hasMap: firma.googleMaps,
-  sameAs: [firma.googleMaps, firma.olx],
+  sameAs: [firma.googleMaps, firma.olx, firma.facebook],
 };
 
 const trail = breadcrumbsFor(Astro.url.pathname);
