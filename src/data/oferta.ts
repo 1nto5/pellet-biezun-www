@@ -5,9 +5,9 @@
  *
  * Prices are the client's own, as of `cenyZDnia`: HITON and Wielbark per
  * pallet, per tonne and per 15 kg bag from the client's handwritten price list
- * valid from 2026-11-17; LAVA from the client's message of 2026-12-07, when
- * it came back into the offer. The pages give one date, the latest: the
- * other prices still held on it.
+ * of 2026-12-16, a Christmas promotion until the end of 2026 (`promocja`);
+ * LAVA from the client's message of 2026-12-07, when it came back into the
+ * offer, sold out since. The pages give one date, the latest.
  * Whether they include VAT is not known, so no page says "brutto"
  * or "z VAT".
  *
@@ -31,7 +31,30 @@ import { href } from "../lib/url";
 
 /** The date the client gave the prices for. */
 // TODO(produkcja): ask the client whether the prices include VAT.
-export const cenyZDnia = "07.12.2026";
+export const cenyZDnia = "16.12.2026";
+
+/**
+ * A promotion the current prices belong to, or undefined. The pages print
+ * its end date with the prices and set a Santa hat on the price tags; the
+ * product's structured data give the date as `priceValidUntil`. The site is
+ * static and the label does not go away by itself: when the promotion ends,
+ * set the new prices and remove this.
+ */
+export const promocja: { nazwa: string; doDnia: string; doIso: string } | undefined = {
+  nazwa: "Promocja świąteczna",
+  doDnia: "31.12.2026",
+  doIso: "2026-12-31",
+};
+
+/**
+ * "Ceny z 16.12.2026." or, during a promotion, "Promocja świąteczna: ceny z
+ * 16.12.2026, ważne do 31.12.2026.": the line under every price list.
+ */
+export function cenyNota(): string {
+  return promocja
+    ? `${promocja.nazwa}: ceny z ${cenyZDnia}, ważne do ${promocja.doDnia}.`
+    : `Ceny z ${cenyZDnia}.`;
+}
 
 export interface Parametr {
   nazwa: string;
@@ -113,9 +136,9 @@ export const produkty: Produkt[] = [
     workiKg: 15,
     workowNaPalecie: 65,
     kgNaPalecie: 975,
-    cenaPaleta: 1800,
-    cenaTona: 1847,
-    cenaWorek: 28,
+    cenaPaleta: 1700,
+    cenaTona: 1744,
+    cenaWorek: 26.5,
     certyfikat: "Certyfikat DINplus 7A433 i certyfikat ENplus A1 producenta, ID PL 078.",
     parametry: [
       { nazwa: "Wartość opałowa", wartosc: "≥ 18,0 MJ/kg (≥ 5,0 kWh/kg)" },
@@ -144,9 +167,9 @@ export const produkty: Produkt[] = [
     workiKg: 15,
     workowNaPalecie: 72,
     kgNaPalecie: 1080,
-    cenaPaleta: 2000,
-    cenaTona: 1852,
-    cenaWorek: 28,
+    cenaPaleta: 1900,
+    cenaTona: 1760,
+    cenaWorek: 26.5,
     certyfikat: "Certyfikat ENplus A1 producenta, ID PL 002.",
     parametry: [
       { nazwa: "Wartość opałowa", wartosc: "18,54 MJ/kg (5,15 kWh/kg)", wymaganie: "≥ 16,5 MJ/kg" },
