@@ -4,6 +4,7 @@ import Button from "../components/Button.astro";
 import Tablica from "../components/Tablica.astro";
 import Droga from "../components/droga/Droga.astro";
 import CzapkaMikolaja from "../components/CzapkaMikolaja.astro";
+import Choinka from "../components/Choinka.astro";
 import { Image } from "astro:assets";
 import { firma, firmaId, addressLine, hoursRange } from "../data/firma";
 import { orderLink, strony } from "../data/nav";
@@ -117,10 +118,19 @@ const webSite = {
           })
         }
       </ul>
-      <p class="naklejka">
-        <span>Większe zamówienie?</span>
-        <strong>Cena do negocjacji</strong>
-      </p>
+      {
+        // During the Christmas promotion a tree stands in the disc's place (the client's wish of 2026-12-16).
+        promocja ? (
+          <div class="naklejka choinka">
+            <Choinka />
+          </div>
+        ) : (
+          <p class="naklejka">
+            <span>Większe zamówienie?</span>
+            <strong>Cena do negocjacji</strong>
+          </p>
+        )
+      }
     </div>
 
     <div slot="w-drodze" class="flota">
@@ -470,6 +480,14 @@ const webSite = {
     color: var(--color-red);
     box-shadow: inset 0 0 0 0.3rem var(--color-red);
   }
+  /* The Christmas tree in the disc's place: the drawing alone, upright. */
+  .produkty .choinka {
+    width: 7rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+  }
   /* Sized in em, so a low window can set the whole disc smaller with one
      font size. */
   @media (min-width: 56rem) and (min-aspect-ratio: 1 / 1) {
@@ -692,6 +710,16 @@ const webSite = {
     .produkty .naklejka strong {
       font-size: 1.35rem;
     }
+    /* Taller than the disc, so it stands lower on the frame's corner. */
+    .produkty .choinka {
+      width: 10.5rem;
+      aspect-ratio: auto;
+      margin: -2.25rem 0 0 -2.5rem;
+      padding: 0;
+      border-radius: 0;
+      transform: none;
+      box-shadow: none;
+    }
     /* Without the drive's motion each stop has its still frame right above
        the frame: there the disc does not poke out over it. */
     :global(html:not([data-js])) .produkty .naklejka {
@@ -733,6 +761,10 @@ const webSite = {
     }
     :global(html[data-js] .stopy[data-pod-hero]) .produkty .naklejka strong {
       font-size: 1.2rem;
+    }
+    :global(html[data-js] .stopy[data-pod-hero]) .produkty .choinka {
+      width: 8.5rem;
+      margin-top: -1.75rem;
     }
   }
 
