@@ -8,7 +8,7 @@ import { Image } from "astro:assets";
 import { firma, firmaId, addressLine, hoursRange } from "../data/firma";
 import { orderLink, strony } from "../data/nav";
 import { absoluteUrl } from "../lib/url";
-import { produkty, produktHref, cenyLabel, cenaLabel, paletaLabel, opisStronyGlownej, promocja } from "../data/oferta";
+import { produkty, produktHref, cenyLabel, cenaLabel, paletaLabel, opisStronyGlownej, promocja, cenaPrzedPromocjaKrotko } from "../data/oferta";
 import { flota, udzial, szczegolyLabel } from "../data/flota";
 import { faq } from "../data/faq";
 import { podstronyPoOdleglosci, miejsceHref } from "../data/miejsca";
@@ -100,7 +100,12 @@ const webSite = {
                 <div class="produkt-opis">
                   <h3>{p.nazwa}</h3>
                   <p class="miekki">{paletaLabel(p)}</p>
-                  <p class="cena-tag produkt-cena">{promocja && !p.wyprzedany && <CzapkaMikolaja />}{cenaLabel(p)}</p>
+                  <div class="cena-wiersz">
+                    <p class="cena-tag produkt-cena">{promocja && !p.wyprzedany && <CzapkaMikolaja />}{cenaLabel(p)}</p>
+                    {cenaPrzedPromocjaKrotko(p) && (
+                      <p class="miekki przed-promocja">Najniższa z 30 dni: {cenaPrzedPromocjaKrotko(p)}</p>
+                    )}
+                  </div>
                   {inne.map((c) => <p class="miekki">{c}</p>)}
                   <a href={produktHref(p)} class="link-strong">
                     Parametry<span class="sr-only">: {p.nazwa}</span>
@@ -530,6 +535,25 @@ const webSite = {
   /* During a promotion (oferta.ts) a red ribbon on the frame's top edge,
      like the label on a parcel: out of the flow, so the frame keeps the
      height the drive counts on. */
+  /* The pallet's tag and, during a promotion, the lowest price of the 30
+     days before it (oferta.ts; the law's line), small: beside the tag
+     where there is room, else one short line under it. */
+  .cena-wiersz {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.6rem;
+  }
+  .przed-promocja {
+    font-size: 0.75rem;
+    line-height: 1.1;
+  }
+  /* The hat sits lower on the small tags, clear of the pallet's line above. */
+  .produkt-cena :global(.czapka) {
+    top: -0.7em;
+    left: -0.85em;
+    width: 1.9em;
+  }
   .promo-pasek {
     position: absolute;
     top: 0;
@@ -697,10 +721,10 @@ const webSite = {
     :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > * {
       grid-column: 1 / -1;
     }
-    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > .produkt-cena {
+    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis .produkt-cena {
       margin-block: 0.1rem 0.15rem;
     }
-    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > .produkt-cena ~ .miekki {
+    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > .cena-wiersz ~ .miekki {
       grid-column: auto;
     }
     :global(html[data-js] .stopy[data-pod-hero]) .produkty .naklejka {

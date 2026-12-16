@@ -12,7 +12,7 @@ import type { HTMLAttributes } from "astro/types";
 import Button from "./Button.astro";
 import { orderLink } from "../data/nav";
 import CzapkaMikolaja from "./CzapkaMikolaja.astro";
-import { cenyLabel, cenaLabel, paletaLabel, promocja, type Produkt } from "../data/oferta";
+import { cenyLabel, cenaLabel, paletaLabel, promocja, cenyPrzedPromocjaLabel, type Produkt } from "../data/oferta";
 
 interface Props extends HTMLAttributes<"section"> {
   produkt: Produkt;
@@ -67,6 +67,7 @@ const promo = promocja && !p.wyprzedany ? promocja : undefined;
         {cenyLabel(p).slice(1).map((c, j) => (
           <p class:list={["text-xl font-bold", j === 0 ? "mt-3" : "mt-1"]}>{c}</p>
         ))}
+        {cenyPrzedPromocjaLabel(p) && <p class="mt-3 text-sm text-ink-soft">{cenyPrzedPromocjaLabel(p)}.</p>}
         <p class="mt-4 font-semibold">Paleta: {paletaLabel(p)}</p>
       </div>
     </div>
