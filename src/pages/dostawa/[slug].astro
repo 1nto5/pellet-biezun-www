@@ -24,7 +24,7 @@ import {
   poDrodze,
   type MiejsceZPodstrona,
 } from "../../data/miejsca";
-import { produkty, produktHref, cenyLabel, paletaLabel, cenyZDnia, cenaOd } from "../../data/oferta";
+import { produkty, produktHref, cenyLabel, paletaLabel, cenyNota, cenaOd, cenyPrzedPromocjaLabel } from "../../data/oferta";
 import { distanceKm } from "../../lib/geo";
 import { maPodstrone, nazwaWlasna, pelnaNazwa } from "../../lib/miejsce";
 import { absoluteUrl } from "../../lib/url";
@@ -116,13 +116,13 @@ const usluga = {
           {
             produkty.map((p) => (
               <li>
-                <a href={produktHref(p)}>{p.nazwa}</a>: <strong>{cenyLabel(p).join(", ")}</strong> ({paletaLabel(p)}){p.wyprzedany && ". Wyprzedany."}
+                <a href={produktHref(p)}>{p.nazwa}</a>: <strong>{cenyLabel(p).join(", ")}</strong> ({paletaLabel(p)}){p.wyprzedany && ". Wyprzedany."}{cenyPrzedPromocjaLabel(p) && `. ${cenyPrzedPromocjaLabel(p)}.`}
               </li>
             ))
           }
         </ul>
         <p>
-          Ceny z {cenyZDnia}. Przy większym zamówieniu cena do negocjacji.
+          {cenyNota()} Przy większym zamówieniu cena do negocjacji.
           Parametry i certyfikat każdego pelletu są na jego stronie.
         </p>
 

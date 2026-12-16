@@ -3,11 +3,12 @@ import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 import Tablica from "../components/Tablica.astro";
 import Droga from "../components/droga/Droga.astro";
+import CzapkaMikolaja from "../components/CzapkaMikolaja.astro";
 import { Image } from "astro:assets";
 import { firma, firmaId, addressLine, hoursRange } from "../data/firma";
 import { orderLink, strony } from "../data/nav";
 import { absoluteUrl } from "../lib/url";
-import { produkty, produktHref, cenyLabel, cenaLabel, paletaLabel, opisStronyGlownej } from "../data/oferta";
+import { produkty, produktHref, cenyLabel, cenaLabel, paletaLabel, opisStronyGlownej, promocja, cenaPrzedPromocjaKrotko } from "../data/oferta";
 import { flota, udzial, szczegolyLabel } from "../data/flota";
 import { faq } from "../data/faq";
 import { podstronyPoOdleglosci, miejsceHref } from "../data/miejsca";
@@ -77,6 +78,7 @@ const webSite = {
     </section>
 
     <div slot="zaladunek" class="produkty ramka">
+      {promocja && <p class="promo-pasek">{promocja.nazwa} do {promocja.doDnia}</p>}
       <ul role="list" class="produkty-lista">
         {
           produkty.map((p, i) => {
@@ -98,7 +100,12 @@ const webSite = {
                 <div class="produkt-opis">
                   <h3>{p.nazwa}</h3>
                   <p class="miekki">{paletaLabel(p)}</p>
-                  <p class="cena-tag produkt-cena">{cenaLabel(p)}</p>
+                  <div class="cena-wiersz">
+                    <p class="cena-tag produkt-cena">{promocja && !p.wyprzedany && <CzapkaMikolaja />}{cenaLabel(p)}</p>
+                    {cenaPrzedPromocjaKrotko(p) && (
+                      <p class="miekki przed-promocja">Najniższa z 30 dni: {cenaPrzedPromocjaKrotko(p)}</p>
+                    )}
+                  </div>
                   {inne.map((c) => <p class="miekki">{c}</p>)}
                   <a href={produktHref(p)} class="link-strong">
                     Parametry<span class="sr-only">: {p.nazwa}</span>
@@ -522,7 +529,49 @@ const webSite = {
      beside the text, one under another on a phone, side by side on a wide
      screen. */
   .produkty {
+    position: relative;
     padding: 1.25rem 1.1rem;
+  }
+  /* During a promotion (oferta.ts) a red ribbon on the frame's top edge,
+     like the label on a parcel: out of the flow, so the frame keeps the
+     height the drive counts on. */
+  /* The pallet's tag and, during a promotion, the lowest price of the 30
+     days before it (oferta.ts; the law's line), small: beside the tag
+     where there is room, else one short line under it. */
+  .cena-wiersz {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.6rem;
+  }
+  .przed-promocja {
+    font-size: 0.75rem;
+    line-height: 1.1;
+  }
+  /* The hat sits lower on the small tags, clear of the pallet's line above. */
+  .produkt-cena :global(.czapka) {
+    top: -0.7em;
+    left: -0.85em;
+    width: 1.9em;
+  }
+  .promo-pasek {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    margin: 0;
+    padding: 0.35rem 0.8rem 0.2rem;
+    background: var(--color-red);
+    color: var(--color-white);
+    border-radius: 0.4rem;
+    box-shadow: 0 0 0 0.25rem var(--color-page);
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, -55%) rotate(-2deg);
   }
   @media (min-width: 40rem) {
     .produkty {
@@ -672,10 +721,10 @@ const webSite = {
     :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > * {
       grid-column: 1 / -1;
     }
-    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > .produkt-cena {
+    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis .produkt-cena {
       margin-block: 0.1rem 0.15rem;
     }
-    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > .produkt-cena ~ .miekki {
+    :global(html[data-js] .stopy[data-pod-hero]) .produkt-opis > .cena-wiersz ~ .miekki {
       grid-column: auto;
     }
     :global(html[data-js] .stopy[data-pod-hero]) .produkty .naklejka {

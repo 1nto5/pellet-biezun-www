@@ -11,7 +11,8 @@ import { Image } from "astro:assets";
 import type { HTMLAttributes } from "astro/types";
 import Button from "./Button.astro";
 import { orderLink } from "../data/nav";
-import { cenyLabel, cenaLabel, paletaLabel, type Produkt } from "../data/oferta";
+import CzapkaMikolaja from "./CzapkaMikolaja.astro";
+import { cenyLabel, cenaLabel, paletaLabel, promocja, cenyPrzedPromocjaLabel, type Produkt } from "../data/oferta";
 
 interface Props extends HTMLAttributes<"section"> {
   produkt: Produkt;
@@ -20,6 +21,8 @@ interface Props extends HTMLAttributes<"section"> {
 }
 
 const { produkt: p, pierwszy = false, class: className, ...attrs } = Astro.props;
+/** A promotion's hat and label, never on a sold-out product. */
+const promo = promocja && !p.wyprzedany ? promocja : undefined;
 ---
 
 <section class:list={["produkt-sekcja", p.wyprzedany && "wyprzedany", className]} {...attrs}>
@@ -59,10 +62,12 @@ const { produkt: p, pierwszy = false, class: className, ...attrs } = Astro.props
         </span>
       )}
       <div>
-        <p class="cena-tag text-2xl sm:text-3xl">{cenaLabel(p)}</p>
+        {promo && <p class="promo-napis">{promo.nazwa} do {promo.doDnia}</p>}
+        <p class="cena-tag text-2xl sm:text-3xl">{promo && <CzapkaMikolaja />}{cenaLabel(p)}</p>
         {cenyLabel(p).slice(1).map((c, j) => (
           <p class:list={["text-xl font-bold", j === 0 ? "mt-3" : "mt-1"]}>{c}</p>
         ))}
+        {cenyPrzedPromocjaLabel(p) && <p class="mt-3 text-sm text-ink-soft">{cenyPrzedPromocjaLabel(p)}.</p>}
         <p class="mt-4 font-semibold">Paleta: {paletaLabel(p)}</p>
       </div>
     </div>
@@ -83,6 +88,15 @@ const { produkt: p, pierwszy = false, class: className, ...attrs } = Astro.props
 </section>
 
 <style>
+  /* Over the price tag, in red (the dark theme's lighter one): the
+     promotion the price is from. Room under it for the tag's hat. */
+  .promo-napis {
+    margin-bottom: 1.1rem;
+    color: var(--color-danger);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
   .produkt-sekcja {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

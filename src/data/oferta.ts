@@ -5,9 +5,9 @@
  *
  * Prices are the client's own, as of `cenyZDnia`: HITON and Wielbark per
  * pallet, per tonne and per 15 kg bag from the client's handwritten price list
- * valid from 2026-11-17; LAVA from the client's message of 2026-12-07, when
- * it came back into the offer. The pages give one date, the latest: the
- * other prices still held on it.
+ * of 2026-12-16, a Christmas promotion until the end of 2026 (`promocja`);
+ * LAVA from the client's message of 2026-12-07, when it came back into the
+ * offer, sold out since. The pages give one date, the latest.
  * Whether they include VAT is not known, so no page says "brutto"
  * or "z VAT".
  *
@@ -31,7 +31,30 @@ import { href } from "../lib/url";
 
 /** The date the client gave the prices for. */
 // TODO(produkcja): ask the client whether the prices include VAT.
-export const cenyZDnia = "07.12.2026";
+export const cenyZDnia = "16.12.2026";
+
+/**
+ * A promotion the current prices belong to, or undefined. The pages print
+ * its end date with the prices and set a Santa hat on the price tags; the
+ * product's structured data give the date as `priceValidUntil`. The site is
+ * static and the label does not go away by itself: when the promotion ends,
+ * set the new prices and remove this.
+ */
+export const promocja: { nazwa: string; doDnia: string; doIso: string } | undefined = {
+  nazwa: "Promocja świąteczna",
+  doDnia: "31.12.2026",
+  doIso: "2026-12-31",
+};
+
+/**
+ * "Ceny z 16.12.2026." or, during a promotion, "Promocja świąteczna: ceny z
+ * 16.12.2026, ważne do 31.12.2026.": the line under every price list.
+ */
+export function cenyNota(): string {
+  return promocja
+    ? `${promocja.nazwa}: ceny z ${cenyZDnia}, ważne do ${promocja.doDnia}.`
+    : `Ceny z ${cenyZDnia}.`;
+}
 
 export interface Parametr {
   nazwa: string;
@@ -98,6 +121,13 @@ export interface Produkt {
   paleta?: Zdjecie;
   /** Sold out: the pages still show it, greyed out under a "Wyprzedane" stamp, with no way to order it. */
   wyprzedany?: boolean;
+  /**
+   * During a promotion: the lowest prices of the 30 days before it began,
+   * which Polish law requires next to a price announced as reduced (art. 4
+   * ust. 2 of the act on informing about prices). From the git history of
+   * this file, not from the client. Remove with `promocja`.
+   */
+  cenyPrzedPromocja?: Pick<Produkt, "cenaPaleta" | "cenaTona" | "cenaWorek">;
 }
 
 export const produkty: Produkt[] = [
@@ -113,9 +143,11 @@ export const produkty: Produkt[] = [
     workiKg: 15,
     workowNaPalecie: 65,
     kgNaPalecie: 975,
-    cenaPaleta: 1800,
-    cenaTona: 1847,
-    cenaWorek: 28,
+    cenaPaleta: 1700,
+    cenaTona: 1744,
+    cenaWorek: 26.5,
+    // 16.11–15.12.2026: 1950, 1850, then 1800 zł from 18.11.
+    cenyPrzedPromocja: { cenaPaleta: 1800, cenaTona: 1847, cenaWorek: 28 },
     certyfikat: "Certyfikat DINplus 7A433 i certyfikat ENplus A1 producenta, ID PL 078.",
     parametry: [
       { nazwa: "Wartość opałowa", wartosc: "≥ 18,0 MJ/kg (≥ 5,0 kWh/kg)" },
@@ -144,9 +176,11 @@ export const produkty: Produkt[] = [
     workiKg: 15,
     workowNaPalecie: 72,
     kgNaPalecie: 1080,
-    cenaPaleta: 2000,
-    cenaTona: 1852,
-    cenaWorek: 28,
+    cenaPaleta: 1900,
+    cenaTona: 1760,
+    cenaWorek: 26.5,
+    // 16.11–15.12.2026: 2200, 2052, then 2000 zł from 18.11.
+    cenyPrzedPromocja: { cenaPaleta: 2000, cenaTona: 1852, cenaWorek: 28 },
     certyfikat: "Certyfikat ENplus A1 producenta, ID PL 002.",
     parametry: [
       { nazwa: "Wartość opałowa", wartosc: "18,54 MJ/kg (5,15 kWh/kg)", wymaganie: "≥ 16,5 MJ/kg" },
@@ -288,6 +322,22 @@ export function cenyLabel(p: Produkt): string[] {
     ...(p.cenaWorek ? [`${zl(p.cenaWorek)} ${za(`worek\u00a0${p.workiKg}\u00a0kg`)}`] : []),
     ...(p.cenaTona ? [`${zl(p.cenaTona)} ${za("t")}`] : []),
   ];
+}
+
+/**
+ * "Najniższa cena z 30 dni przed promocją: 1800 zł / paleta, 28 zł / worek
+ * 15 kg, 1847 zł / t": under the prices while a promotion lasts; undefined
+ * otherwise and for a sold-out product.
+ */
+export function cenyPrzedPromocjaLabel(p: Produkt): string | undefined {
+  if (!promocja || p.wyprzedany || !p.cenyPrzedPromocja) return undefined;
+  return `Najniższa cena z 30 dni przed promocją: ${cenyLabel({ ...p, ...p.cenyPrzedPromocja }).join(", ")}`;
+}
+
+/** "1800 zł": the lowest pallet price before the promotion, for the home page's small cards, under the pallet's tag. */
+export function cenaPrzedPromocjaKrotko(p: Produkt): string | undefined {
+  if (!promocja || p.wyprzedany || !p.cenyPrzedPromocja) return undefined;
+  return `${kwota(p.cenyPrzedPromocja.cenaPaleta)}\u00a0zł`;
 }
 
 /** "2200 zł / paleta": the one price every product has, and the one the pages set on the yellow tag. */

@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { firma, addressLine, hoursRange } from "../data/firma";
-import { produkty, produktHref, cenyLabel, paletaLabel, cenyZDnia } from "../data/oferta";
+import { produkty, produktHref, cenyLabel, paletaLabel, cenyNota, cenyPrzedPromocjaLabel } from "../data/oferta";
 import { ZASADA_DOSTAWY, miejsca, podstronyPoOdleglosci, wojewodztwa, miejsceHref } from "../data/miejsca";
 import { flota } from "../data/flota";
 import { faq } from "../data/faq";
@@ -38,14 +38,14 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Oferta",
     "",
-    `Pellet w workach 15 kg na paletach, zapakowanych fabrycznie i przykrytych foliowym kapturem. Ceny z ${cenyZDnia}.`,
+    `Pellet w workach 15 kg na paletach, zapakowanych fabrycznie i przykrytych foliowym kapturem. ${cenyNota()}`,
     "",
     ...produkty.flatMap((p) => [
       `### ${p.nazwa}`,
       "",
       ...(p.wyprzedany ? ["Wyprzedany, obecnie niedostępny."] : []),
       `${p.podtytul}. ${p.opis}`,
-      `Paleta: ${paletaLabel(p)}. Cena: ${cenyLabel(p).join(", ")}.`,
+      `Paleta: ${paletaLabel(p)}. Cena: ${cenyLabel(p).join(", ")}.${cenyPrzedPromocjaLabel(p) ? ` ${cenyPrzedPromocjaLabel(p)}.` : ""}`,
       ...(p.certyfikat ? [p.certyfikat] : []),
       `Parametry: ${p.parametry.map((x) => `${x.nazwa.toLowerCase()} ${x.wartosc}`).join("; ")}. Źródło: ${p.zrodloParametrow}`,
       `Strona produktu: ${url(produktHref(p))}`,

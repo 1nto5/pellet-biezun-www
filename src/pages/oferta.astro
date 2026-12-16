@@ -8,7 +8,7 @@ import Pasy from "../components/Pasy.astro";
 import Produkt from "../components/Produkt.astro";
 import { firma, addressLine } from "../data/firma";
 import { orderLink, strony } from "../data/nav";
-import { produkty, produktHref, cenyZDnia, opisOferty } from "../data/oferta";
+import { produkty, produktHref, cenyNota, opisOferty } from "../data/oferta";
 import { ZASADA_DOSTAWY } from "../data/miejsca";
 import { flota, udzial, szczegolyLabel } from "../data/flota";
 
@@ -77,7 +77,7 @@ const auta = flota.map((f) => ({ ...f, dl: udzial(f) }));
     }
 
     <p class="mt-10 text-sm text-ink-soft">
-      Ceny z {cenyZDnia}. Przy większym zamówieniu cena do negocjacji.
+      {cenyNota()} Przy większym zamówieniu cena do negocjacji.
     </p>
 
     <section class="mt-20">
