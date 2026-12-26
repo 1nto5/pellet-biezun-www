@@ -1,7 +1,7 @@
 ---
 /**
  * One page per product, under the offer: what someone searching for this
- * pellet by name wants to find. The offer page shows both products in short;
+ * pellet by name wants to find. The offer page shows every product in short;
  * only this page has the parameters with their source and the test report,
  * the client's photos of the product, the questions that name it and the
  * product's structured data.
@@ -155,15 +155,20 @@ const produktLd = {
       )
     }
 
-    {
-      inne.map((x) => (
-        <div class="mt-14">
-          Drugi pellet w ofercie:{" "}
-          <a href={produktHref(x)} class="link-strong">
-            {x.naglowek} <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      ))
-    }
+    <section class="mt-16" aria-labelledby="inne">
+      <h2 id="inne" class="mb-4 text-3xl md:text-4xl">Inne pellety</h2>
+      <ul class="space-y-2">
+        {
+          inne.map((x) => (
+            <li>
+              <a href={produktHref(x)} class="link-strong">
+                {x.naglowek} <span aria-hidden="true">→</span>
+              </a>
+              {x.wyprzedany && " (wyprzedany)"}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </PageShell>
 </Base>
