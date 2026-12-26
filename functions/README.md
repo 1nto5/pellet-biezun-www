@@ -28,8 +28,8 @@ quantity only when it reads like one ("2 palety"): with a dot, slash, colon
 or @ in it, it stays out, so the form cannot mail a link to a stranger. The
 seller's mail always has everything.
 
-The product names in the e-mails come from `src/data/produkty.ts`, the same
-list the offer is built on. That file must stay plain data: the functions
+The product names in the e-mails, and which products are sold out and so
+refused, come from `src/data/produkty.ts`, the same list the offer is built on. That file must stay plain data: the functions
 cannot load anything that needs Astro.
 
 `formularzeWlaczone` in `src/data/strona.ts` turns the forms on the pages on
@@ -95,7 +95,7 @@ file here; real e-mails are tested on the branch's preview.
 ## Checks
 
 `bun run check` runs `astro check`, then `tsc -p functions --noEmit`, then
-`bun test functions`. This folder has its own `tsconfig.json` with
+`bun test functions src`. This folder has its own `tsconfig.json` with
 `@cloudflare/workers-types`, because the functions run on Cloudflare's
 runtime, not in a browser; the site's `tsconfig.json` leaves the folder out.
 The test file is left out of `tsc` (Bun's test types clash with the workers

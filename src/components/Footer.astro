@@ -92,7 +92,7 @@ const wersja = isPreview
       class="page-wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-4 text-sm soft"
     >
       <p>
-        © {year} {firma.legalName}{firma.nip && `, NIP ${firma.nip}`}
+        © <span data-rok>{year}</span> {firma.legalName}{firma.nip && `, NIP ${firma.nip}`}
         {wersja && <span class="ml-2 whitespace-nowrap">· podgląd {wersja}</span>}
       </p>
       <p class="flex flex-wrap gap-x-6">
@@ -106,3 +106,8 @@ const wersja = isPreview
     </div>
   </div>
 </footer>
+
+<script>
+  // The site is static: without this the year would stay the build's until the next one.
+  document.querySelector("[data-rok]")!.textContent = String(new Date().getFullYear());
+</script>

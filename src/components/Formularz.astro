@@ -19,10 +19,10 @@
  * Once the fields are checked, the script below sends the form itself and
  * asks for a JSON reply: on success it goes to the thank-you page the reply
  * names; on failure it says what went wrong in the status line, and
- * everything the reader typed stays. Without scripts the browser posts the
- * form and the function redirects: to the thank-you page, or back here with
- * `?blad=<code>`, which the script, where it runs, turns into the same
- * message.
+ * everything the reader typed stays. A post that goes past the script (a
+ * browser extension may send one) gets a redirect from the function: to the
+ * thank-you page, or back here with `?blad=<code>`, which the script turns
+ * into the same message.
  *
  * While `formularzeWlaczone` is off, the script stops the submit once the
  * fields are checked and gives the phone number instead, so a reader never
@@ -154,6 +154,7 @@ const { action, submitLabel, purpose, consent = false } = Astro.props;
     formularzeWlaczone && (
       <>
         <template data-blad="pola">Sprawdź pola formularza i spróbuj ponownie.</template>
+        <template data-blad="wyprzedany">Ten pellet jest już wyprzedany. Wybierz inny.</template>
         <template data-blad="turnstile">
           Nie udało się potwierdzić, że nie jesteś robotem. Spróbuj ponownie albo zadzwoń:
           <a href={firma.phone.href}>{firma.phone.label}</a>.
@@ -272,7 +273,7 @@ const { action, submitLabel, purpose, consent = false } = Astro.props;
     // Disabled in the HTML for a reader without scripts; with them the form
     // checks the fields and sends, or gives the phone number while it is off.
     form.querySelector("button[type=submit]")?.removeAttribute("disabled");
-    // Sent back by the Pages Function after a post without scripts.
+    // Sent back by the Pages Function after a post that went past this script.
     const kod = new URLSearchParams(location.search).get("blad");
     if (kod && form.dataset.live === "true") pokazBlad(form, kod);
     // Back from the thank-you page, the browser may show this page as it was
