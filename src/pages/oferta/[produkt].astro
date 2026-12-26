@@ -157,14 +157,13 @@ const produktLd = {
 
     <section class="mt-16" aria-labelledby="inne">
       <h2 id="inne" class="mb-4 text-3xl md:text-4xl">Inne pellety</h2>
-      <ul class="space-y-2">
+      <ul role="list" class="space-y-2 pointer-coarse:space-y-0">
         {
           inne.map((x) => (
             <li>
-              <a href={produktHref(x)} class="link-strong">
-                {x.naglowek} <span aria-hidden="true">→</span>
+              <a href={produktHref(x)} class="link-strong inline-block pointer-coarse:py-2.5">
+                {x.naglowek}{x.wyprzedany && " (wyprzedany)"} <span aria-hidden="true">→</span>
               </a>
-              {x.wyprzedany && " (wyprzedany)"}
             </li>
           ))
         }
