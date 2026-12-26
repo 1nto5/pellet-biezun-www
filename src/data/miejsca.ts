@@ -55,8 +55,8 @@ export interface Miejsce {
 
 export type MiejsceZPodstrona = Miejsce & { podstrona: Podstrona };
 
-/** The drive's own distance in km, by road from the warehouse, and the stated delivery rule (`dostawa.ts`). */
-export { DARMOWA_DOSTAWA_KM, ZASADA_DOSTAWY };
+/** The stated delivery rule (`dostawa.ts`). */
+export { ZASADA_DOSTAWY };
 
 export const miejsca: Miejsce[] = [
   { nazwa: "Bieżuń", wojewodztwo: "mazowieckie", geo: { lat: 52.9618, lng: 19.89 } },

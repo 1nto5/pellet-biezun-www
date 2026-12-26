@@ -72,7 +72,7 @@
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-js] .header-surface:has(.pasek) {
+  html[data-js] .header-surface {
     border-bottom: 0;
   }
   html[data-js] .pasek {

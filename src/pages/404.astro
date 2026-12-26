@@ -14,7 +14,7 @@ import { mainNav, orderLink, strony } from "../data/nav";
       lead="Adres mógł się zmienić albo zawierać literówkę. Poniżej znajdziesz drogę dalej."
     />
     <div class="max-w-prose">
-      <!-- A wrong exit: the way back is on a direction board. -->
+      {/* A wrong exit: the way back is on a direction board. */}
       <nav class="sign zjazd" aria-label="Dokąd dalej" data-ruch="tablica">
         <ul>
           {
@@ -59,7 +59,6 @@ import { mainNav, orderLink, strony } from "../data/nav";
     clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%);
   }
   .zjazd a:hover {
-    color: var(--color-white);
     text-decoration: underline;
     text-decoration-thickness: 2px;
   }

@@ -20,14 +20,14 @@ import pobocze from "../../assets/droga/pobocze.png";
 export { default as hala } from "../../assets/droga/hala.png";
 export { default as dom } from "../../assets/droga/dom.png";
 
-const webp = (src: ImageMetadata, width: number, quality = 75) => getImage({ src, width, format: "webp", quality }).then((i) => i.src);
-const avif = (src: ImageMetadata, width: number) => getImage({ src, width, format: "avif", quality: 50 }).then((i) => i.src);
 /**
  * The forest and the verge are busy texture, seen in passing behind the
  * truck: a lower quality does not show. They also come as AVIF, about half
  * the WebP's size, for the browsers that take it (droga.css).
  */
 const TLO = 55;
+const webp = (src: ImageMetadata, width: number) => getImage({ src, width, format: "webp", quality: TLO }).then((i) => i.src);
+const avif = (src: ImageMetadata, width: number) => getImage({ src, width, format: "avif", quality: 50 }).then((i) => i.src);
 
 /**
  * The widths are written out because reading them from the import makes the
@@ -35,10 +35,10 @@ const TLO = 55;
  * the verge about 45 device pixels tall.
  */
 export const obrazy = {
-  las: { duzy: await webp(las, 1500, TLO), maly: await webp(las, 640, TLO), duzyAvif: await avif(las, 1500), malyAvif: await avif(las, 640) },
+  las: { duzy: await webp(las, 1500), maly: await webp(las, 640), duzyAvif: await avif(las, 1500), malyAvif: await avif(las, 640) },
   pobocze: {
-    duzy: await webp(pobocze, 800, TLO),
-    maly: await webp(pobocze, 320, TLO),
+    duzy: await webp(pobocze, 800),
+    maly: await webp(pobocze, 320),
     duzyAvif: await avif(pobocze, 800),
     malyAvif: await avif(pobocze, 320),
   },

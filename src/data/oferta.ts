@@ -88,13 +88,9 @@ export interface Produkt {
   naglowek: string;
   /** The product page's description for search engines (`opisStrony`): its first words, then what sets the product apart. Titles and descriptions say "opałowy", the text "drzewny". */
   opisStrony: { poczatek: string; wyroznik: string };
-  /**
-   * Goes into headings: the name printed on the bag or the origin. The
-   * Wielbark pellet's says "IKEA" (the owner's decision of 2026-10-12, at the
-   * client's wish); no page shows the IKEA logo.
-   */
+  /** Goes into headings: the name printed on the bag or the origin. */
   nazwa: string;
-  /** The brand in the product's structured data: "HITON", and "IKEA" for Wielbark (the owner's decision of 2026-10-25). Never shown as a logo. */
+  /** The brand in the product's structured data. */
   marka: string;
   podtytul: string;
   opis: string;
@@ -270,12 +266,6 @@ export function opisStrony(p: Produkt): string {
   return `${poczatek} w workach ${p.workiKg} kg, ${cena} (${paleta}). ${wyroznik}, dostawa gratis.`;
 }
 
-/** The bag size all the products share; undefined once they differ, and the descriptions then leave it out. */
-function workiWspolne(): number | undefined {
-  const kg = new Set(produkty.map((p) => p.workiKg));
-  return kg.size === 1 ? [...kg][0] : undefined;
-}
-
 /**
  * The home page's description: "Pellet opałowy w workach 15 kg, od 2100 zł
  * za paletę. Dowozimy …", with the lowest pallet price. Not
@@ -283,9 +273,7 @@ function workiWspolne(): number | undefined {
  * one without a price.
  */
 export function opisStronyGlownej(): string {
-  const kg = workiWspolne();
-  const worki = kg ? ` w workach ${kg} kg` : "";
-  return `Pellet opałowy${worki}, od ${cenaOd()} zł za paletę. Dowozimy własnymi autami z windą, dostawa gratis. Odbiór w magazynie we Władysławowie.`;
+  return `Pellet opałowy w workach 15 kg, od ${cenaOd()} zł za paletę. Dowozimy własnymi autami z windą, dostawa gratis. Odbiór w magazynie we Władysławowie.`;
 }
 
 /**
@@ -303,10 +291,8 @@ export function cenaOd(): string {
  * be ordered now: a search result must not quote a sold-out product's price.
  */
 export function opisOferty(): string {
-  const kg = workiWspolne();
   const ceny = wylicz(wSprzedazy.map((p) => `${p.nazwa} ${kwota(p.cenaPaleta)} zł`));
-  const worki = kg ? `, w workach ${kg} kg` : "";
-  return `${ceny} za paletę${worki}. Certyfikaty, parametry, dostawa gratis.`;
+  return `${ceny} za paletę, w workach 15 kg. Certyfikaty, parametry, dostawa gratis.`;
 }
 
 /**
@@ -369,7 +355,7 @@ function kwota(n: number): string {
 }
 
 /** "A", "A i B", "A, B i C". */
-function wylicz(nazwy: string[]): string {
+export function wylicz(nazwy: string[]): string {
   return nazwy.length < 2 ? nazwy.join("") : `${nazwy.slice(0, -1).join(", ")} i ${nazwy.at(-1)}`;
 }
 

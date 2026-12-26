@@ -113,7 +113,7 @@ export function uruchomJazde(scena: HTMLElement, margines = 0, widok = 1): Jazda
   // Each moving part and its frame for a given state.
   const ruchy: Ruch[] = [
     ...wszystkie(".swiat").map((el): Ruch => [el, (s) => ({ transform: `translateX(${px(przesuniecie(s) + kamera(s))})` })]),
-    [jeden(".rig-auto"), (s) => ({ transform: `translateX(${px(kamera(s) - s.odjazd * (x0(s) - odjazdDo))})` })],
+    [jeden(".rig"), (s) => ({ transform: `translateX(${px(kamera(s) - s.odjazd * (x0(s) - odjazdDo))})` })],
     ...pasma.map(([el, ile]): Ruch => [el, (s) => ({ transform: `translateX(${px(przesuniecie(s) * ile)})` })]),
     ...wszystkie(".w-tablica").map((el): Ruch => [el, (s) => ({ opacity: Math.min(1, s.km / 2) })]),
   ];

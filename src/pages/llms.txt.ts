@@ -32,7 +32,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     `> ${firma.description}`,
     "",
-    `Magazyn: ${addressLine()} (wieś Władysławowo w gminie Bieżuń). Telefon: ${firma.phone.label}.${firma.email ? ` E-mail: ${firma.email}.` : ""} Ogłoszenia na OLX: ${firma.olx}. Facebook: ${firma.facebook}`,
+    `Magazyn: ${addressLine()} (wieś Władysławowo w gminie Bieżuń). Telefon: ${firma.phone.label}. E-mail: ${firma.email}. Ogłoszenia na OLX: ${firma.olx}. Facebook: ${firma.facebook}`,
     `Godziny otwarcia: ${firma.hours.map((h) => `${h.label.toLowerCase()} ${hoursRange(h)}`).join(", ")}. ${firma.closedNote}`,
     `Zamówienia przez formularz na stronie albo telefonicznie; strona nie pobiera płatności. ${firma.platnosc} ${BEZ_ZALICZEK} ${firma.czasDostawy} ${firma.minimumDostawy} Firma działa od ${firma.rokZalozenia} roku.`,
     "",
@@ -61,10 +61,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "Wszystkie miejscowości, do których dowozimy:",
     "",
-    ...wojewodztwa
-      .map((w) => ({ w, lista: miejsca.filter((m) => m.wojewodztwo === w) }))
-      .filter((g) => g.lista.length > 0)
-      .map((g) => `- Województwo ${g.w}: ${g.lista.map(pelnaNazwa).join(", ")}`),
+    ...wojewodztwa.map((w) => `- Województwo ${w}: ${miejsca.filter((m) => m.wojewodztwo === w).map(pelnaNazwa).join(", ")}`),
     "",
     "## Strony",
     "",

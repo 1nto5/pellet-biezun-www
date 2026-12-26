@@ -177,7 +177,6 @@ const stopy: Stop[] = [
       }
       return os.at(-1)![1];
     };
-    const chwila = (y: number) => naOsi(os, y);
 
     // Live: the stage is sticky in CSS; the drive runs over the spacer after
     // it, from the spacer's top reaching the bottom of the window (the stage
@@ -186,7 +185,6 @@ const stopy: Stop[] = [
     // stretch while the drive goes from its moment to the next stop's. Read
     // by its clock alone, the products would show only while the truck
     // stands at the hall, a few steps of the wheel.
-    const ODCINEK = 1;
     let driveStart = 1;
     // While the hero is on screen the scene is drawn smaller, so the hall
     // and the truck fit under the hero; it grows as the hero scrolls away,
@@ -219,7 +217,7 @@ const stopy: Stop[] = [
     let ofertaNaStarcie = false;
 
     const measure = () => {
-      const odcinek = Math.round(ODCINEK * window.innerHeight);
+      const odcinek = window.innerHeight;
       const dlugosc = `${odcinek * stopy.length}px`;
       // Only a real change: each one lays the page out again.
       if (dystans.style.getPropertyValue("--dlugosc") !== dlugosc) dystans.style.setProperty("--dlugosc", dlugosc);
@@ -282,7 +280,7 @@ const stopy: Stop[] = [
     const render = () => {
       const y = window.scrollY;
       pomniejsz(Math.round((z0 + (zDrive - z0) * clamp(y / driveStart)) * 1000) / 1000);
-      jazda?.jedz(chwila(y));
+      jazda?.jedz(naOsi(os, y));
 
       const index = stopLive(y);
       if (index !== shownStop) {
@@ -332,7 +330,7 @@ const stopy: Stop[] = [
     // The scroll only sets where each drive goes; it plays there by itself.
     const przewin = () => {
       const y = window.scrollY;
-      jazda?.jedz(chwila(y));
+      jazda?.jedz(naOsi(os, y));
       przyjazd?.jedz(naOsi(osPrzyjazdu, y));
     };
 
@@ -388,7 +386,7 @@ const stopy: Stop[] = [
         if (tryb === "nieruchoma" || tryb === null) return;
         if (!jazda) {
           jazda = uruchomJazde(scena, live ? szerokosc * widok : 0, live ? widok : 1);
-          jazda.ustaw(chwila(window.scrollY));
+          jazda.ustaw(naOsi(os, window.scrollY));
         }
         if (tryb === "dwie" && !przyjazd) {
           przyjazd = uruchomJazde(scenaPrzyjazdu);

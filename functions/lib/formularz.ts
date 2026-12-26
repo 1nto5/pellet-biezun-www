@@ -25,9 +25,7 @@
 import { jednaLinia, NIEWIDOCZNE } from "../../src/lib/pola";
 
 export interface Env {
-  /** Resend's API key. */
   RESEND_API_KEY?: string;
-  /** The Turnstile widget's secret key. */
   TURNSTILE_SECRET?: string;
   /** The seller's inbox. */
   MAIL_TO?: string;

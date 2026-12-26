@@ -1,0 +1,52 @@
+---
+/**
+ * The company's OLX shop or its Facebook page, with the site's sign drawn in
+ * the link's colour (only decoration: the text says where the link goes).
+ * Used in the footer and on the contact page; `class` styles the link like
+ * its neighbours there.
+ */
+import { firma } from "../data/firma";
+
+interface Props {
+  serwis: "olx" | "facebook";
+  class?: string;
+}
+
+const { serwis, class: className } = Astro.props;
+---
+
+<a href={firma[serwis]} class:list={["profil", serwis, className]} target="_blank" rel="noopener"
+  >{
+    serwis === "olx" ? (
+      <svg viewBox="0 0 48 18" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="9" r="6.4" />
+        <path d="M20 1.5v15h8.5M32 1.5l12 15M44 1.5l-12 15" />
+      </svg>
+    ) : (
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2" />
+        <path
+          fill="currentColor"
+          d="M10 17v-6H8V8.6h2V7c0-2 1.2-3.1 3-3.1.8 0 1.5.1 1.7.1v2h-1.2c-.9 0-1.1.4-1.1 1.1v1.5h2.3l-.3 2.4h-2V17z"
+        />
+      </svg>
+    )
+  }{serwis === "olx" ? "Nasze ogłoszenia na OLX" : "Pellet Bieżuń na Facebooku"}<span class="sr-only"> (otwiera się w nowej karcie)</span></a
+>
+
+<style>
+  .profil {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .profil svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
+  }
+  .olx svg {
+    width: 2.4em;
+    height: 0.9em;
+  }
+</style>

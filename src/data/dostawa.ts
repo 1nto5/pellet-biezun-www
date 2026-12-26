@@ -3,8 +3,7 @@
  * the drive uses it to place the customer's house and to pick the towns on
  * its boards. It is not the stated rule: the site says 200 km
  * (`ZASADA_DOSTAWY`). On its own, with no imports, so the drive's script in
- * the browser can use it without taking the company data along; everything
- * else gets it from `miejsca.ts`.
+ * the browser can use it without taking the company data along.
  */
 export const DARMOWA_DOSTAWA_KM = 80;
 
