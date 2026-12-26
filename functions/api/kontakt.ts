@@ -2,7 +2,8 @@
  * POST /api/kontakt: the contact form. One e-mail to the seller; a reply to
  * it goes to the sender. The steps are in `../lib/formularz.ts`.
  */
-import { EMAIL, obsluz, type Env, type Formularz } from "../lib/formularz";
+import { EMAIL } from "../../src/lib/pola";
+import { obsluz, type Env, type Formularz } from "../lib/formularz";
 
 type PoleKontaktu = "imie" | "email" | "telefon" | "wiadomosc" | "zgoda";
 

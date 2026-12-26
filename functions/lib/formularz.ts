@@ -22,6 +22,8 @@
  * since no page of ours could show it.
  */
 
+import { jednaLinia, NIEWIDOCZNE } from "../../src/lib/pola";
+
 export interface Env {
   /** Resend's API key. */
   RESEND_API_KEY?: string;
@@ -76,8 +78,6 @@ const MAX_BODY = 20_000;
 
 const MAX_TOKEN = 2048;
 
-export const EMAIL = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]+$/;
-
 /**
  * Cloudflare's test secrets, which accept the dummy token of the test site
  * keys and so let anyone through. They are for local runs only.
@@ -86,18 +86,6 @@ export const EMAIL = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[
 const TESTOWE_SEKRETY = ["1x0000000000000000000000000000000AA", "2x0000000000000000000000000000000AA", "3x0000000000000000000000000000000AA"];
 
 const LOKALNE_HOSTY = ["localhost", "127.0.0.1"];
-
-/**
- * Line breaks of every kind, control characters and invisible formatting
- * characters (such as the one that reverses the text's direction): none of
- * them belongs in what a person types into a form.
- */
-const NIEWIDOCZNE = /[\p{Cc}\p{Cf}\u2028\u2029]+/gu;
-
-/** For a subject or an address: a line break there could start a new header. */
-export function jednaLinia(tekst: string): string {
-  return tekst.replace(NIEWIDOCZNE, " ").trim();
-}
 
 /** For a textarea: the reader's own line breaks stay, nothing else unseen does. */
 function wieleLinii(tekst: string): string {

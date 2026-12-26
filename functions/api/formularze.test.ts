@@ -172,6 +172,7 @@ describe("zamówienie", () => {
     ["a missing required field", { ...zamowieniePola, telefon: "" }],
     ["a required field of spaces only", { ...zamowieniePola, ulica: "   " }],
     ["a bad e-mail", { ...zamowieniePola, email: "jan(at)example.org" }],
+    ["an e-mail without a dot after the @", { ...zamowieniePola, email: "jan@poczta" }],
     ["two addresses in the e-mail", { ...zamowieniePola, email: "jan@example.org,ofiara@example.net" }],
     ["a bad postal code", { ...zamowieniePola, kod: "9-320" }],
     ["an unknown product", { ...zamowieniePola, produkt: "wegiel" }],
