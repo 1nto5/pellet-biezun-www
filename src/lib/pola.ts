@@ -1,7 +1,8 @@
 /**
  * What a form's field may hold, by the same rules on the page
- * (Formularz.astro) and in the Pages Functions (`functions/lib/formularz.ts`),
- * so the page never sends what the function then turns down.
+ * (Formularz.astro, on top of the browser's own checks) and in the Pages
+ * Functions (`functions/lib/formularz.ts`), so the page never sends what the
+ * function then turns down.
  */
 
 /** Stricter than the browser's own check, which takes an address without a dot: "jan@poczta". */
