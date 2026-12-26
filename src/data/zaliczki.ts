@@ -7,7 +7,8 @@
  * here. It has no imports, so `functions/` can read it too.
  *
  * Only the client's own words. Whether the company sells on Facebook at all
- * and when the buyer pays are not confirmed, so the pages say neither.
+ * is not confirmed, so no page says it. How the buyer pays is in firma.ts
+ * (`platnosc`).
  */
 export const BEZ_ZALICZEK = "Nigdy nie pobieramy zaliczek ani przedpłat przed dostawą.";
 

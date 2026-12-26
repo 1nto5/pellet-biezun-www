@@ -3,7 +3,7 @@
  * everything the buyer typed, then a confirmation to the buyer. The steps are
  * in `../lib/formularz.ts`.
  */
-import { nazwyProduktow, type ProduktId } from "../../src/data/produkty";
+import { nazwyProduktow, wyprzedane, type ProduktId } from "../../src/data/produkty";
 import { BEZ_ZALICZEK } from "../../src/data/zaliczki";
 import { EMAIL } from "../../src/lib/pola";
 import { obsluz, type Env, type Formularz } from "../lib/formularz";
@@ -32,7 +32,11 @@ const zamowienie: Formularz<PoleZamowienia> = {
     email: { wymagane: true, max: 254, wzor: EMAIL },
     uwagi: { max: 2000, wielolinijkowe: true },
   },
-  sprawdz: (d) => Object.hasOwn(nazwyProduktow, d.produkt),
+  sprawdz: (d) => {
+    if (!Object.hasOwn(nazwyProduktow, d.produkt)) return "pola";
+    // Sent from a page opened before the product sold out.
+    if (wyprzedane.has(d.produkt as ProduktId)) return "wyprzedany";
+  },
   doSprzedawcy: (d, mailTo) => ({
     to: mailTo,
     reply_to: d.email,

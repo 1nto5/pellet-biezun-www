@@ -14,7 +14,7 @@ work; record progress and decisions there, not here.
 - Commit messages, branch names, PR titles and descriptions in English.
   Site content is in Polish.
 - Package manager: bun.
-- Stack: Astro 5 + Tailwind 4, hosted on Cloudflare Pages; forms through
+- Stack: Astro 7 + Tailwind 4, hosted on Cloudflare Pages; forms through
   Pages Functions and Resend. Secrets (Resend API key, Turnstile secret)
   live only in Cloudflare, never in the repo.
 - Cloudflare Pages builds `main` for pelletbiezun.pl and every other branch

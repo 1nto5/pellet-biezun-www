@@ -26,7 +26,7 @@ import hitonPaleta from "../assets/produkty/hiton-paleta.jpg";
 import wielbarkZdjecie from "../assets/produkty/wielbark.jpg";
 import wielbarkPaleta from "../assets/produkty/wielbark-paleta.jpg";
 import lavaZdjecie from "../assets/produkty/lava.jpg";
-import { nazwyProduktow, type ProduktId } from "./produkty";
+import { nazwyProduktow, wyprzedane, type ProduktId } from "./produkty";
 import { href } from "../lib/url";
 
 /** The date the client gave the prices for. */
@@ -119,8 +119,8 @@ export interface Produkt {
   galeria: string[];
   /** The whole pallet as it leaves the warehouse: the client's photo, cut out of its background. The offer page and the product pages show it, small, beside the price. */
   paleta?: Zdjecie;
-  /** Sold out: the pages still show it, greyed out under a "Wyprzedane" stamp, with no way to order it. */
-  wyprzedany?: boolean;
+  /** Sold out: set from `wyprzedane` in produkty.ts. */
+  wyprzedany: boolean;
   /**
    * During a promotion: the lowest prices of the 30 days before it began,
    * which Polish law requires next to a price announced as reduced (art. 4
@@ -130,7 +130,7 @@ export interface Produkt {
   cenyPrzedPromocja?: Pick<Produkt, "cenaPaleta" | "cenaTona" | "cenaWorek">;
 }
 
-export const produkty: Produkt[] = [
+const dane: Omit<Produkt, "wyprzedany">[] = [
   {
     id: "hiton",
     slug: "pellet-hiton",
@@ -238,10 +238,10 @@ export const produkty: Produkt[] = [
     zrodloParametrow: "dane producenta z worka.",
     zdjecie: { src: lavaZdjecie, alt: "Worek pelletu LAVA 15 kg" },
     galeria: [],
-    // Sold out, the client's message of 2026-12-10.
-    wyprzedany: true,
   },
 ];
+
+export const produkty: Produkt[] = dane.map((p) => ({ ...p, wyprzedany: wyprzedane.has(p.id) }));
 
 /**
  * What can be ordered now: the order form, the price range, the FAQ and the
@@ -259,10 +259,12 @@ export const tytulStrony = (p: Produkt) => `${p.naglowek}: cena, parametry, dost
 /**
  * The product page's description: "Pellet opałowy HITON w workach 15 kg,
  * 2200 zł za paletę (65 worków, 975 kg). Certyfikat …, dostawa gratis."
- * Search results keep the slogan "dostawa gratis" (zasady-tekstow.md).
+ * Search results keep the slogan "dostawa gratis" (zasady-tekstow.md). A
+ * sold-out product says so in place of the price and the delivery.
  */
 export function opisStrony(p: Produkt): string {
   const { poczatek, wyroznik } = p.opisStrony;
+  if (p.wyprzedany) return `${poczatek} w workach ${p.workiKg} kg. Wyprzedany. ${wyroznik}.`;
   const cena = `${kwota(p.cenaPaleta)} zł za paletę`;
   const paleta = `${p.workowNaPalecie} ${workiOdmiana(p.workowNaPalecie)}, ${p.kgNaPalecie} kg`;
   return `${poczatek} w workach ${p.workiKg} kg, ${cena} (${paleta}). ${wyroznik}, dostawa gratis.`;

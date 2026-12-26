@@ -16,10 +16,10 @@
  *
  * The reply comes in two forms. The page's script asks for JSON
  * (`Accept: application/json`) and gets `{ ok, redirect }` or `{ ok, blad }`.
- * A browser without scripts posts the form itself and gets a 303 redirect: to
- * the thank-you page, or back to the form with `?blad=<code>`. A post from
- * another site gets neither: a 403 with `{ ok: false, blad: "obca-strona" }`,
- * since no page of ours could show it.
+ * A plain post, past that script, gets a 303 redirect: to the thank-you page,
+ * or back to the form with `?blad=<code>`. A post from another site gets
+ * neither: a 403 with `{ ok: false, blad: "obca-strona" }`, since no page of
+ * ours could show it.
  */
 
 import { jednaLinia, NIEWIDOCZNE } from "../../src/lib/pola";
@@ -35,8 +35,8 @@ export interface Env {
   MAIL_FROM?: string;
 }
 
-/** "pola": the fields are wrong; "turnstile": the anti-spam check failed; "wysylka": the e-mail did not go out. */
-export type Blad = "pola" | "turnstile" | "wysylka";
+/** "pola": the fields are wrong; "wyprzedany": the product is sold out; "turnstile": the anti-spam check failed; "wysylka": the e-mail did not go out. */
+export type Blad = "pola" | "wyprzedany" | "turnstile" | "wysylka";
 
 export interface Pole {
   wymagane?: boolean;
@@ -62,8 +62,8 @@ export interface Formularz<P extends string> {
    */
   strona: `/${string}/`;
   pola: Record<P, Pole>;
-  /** Checks that go beyond one field's own rules. */
-  sprawdz?: (dane: Record<P, string>) => boolean;
+  /** Checks that go beyond one field's own rules: the error, or undefined when all is well. */
+  sprawdz?: (dane: Record<P, string>) => Blad | undefined;
   /** The e-mail to the seller; the form counts as sent only if this one goes out. */
   doSprzedawcy: (dane: Record<P, string>, mailTo: string) => Mail;
   /** The confirmation to the sender, where the form has one. */
@@ -112,10 +112,16 @@ async function czytaj(request: Request): Promise<FormData | null> {
   if (!/^(application\/x-www-form-urlencoded|multipart\/form-data)\b/i.test(typ)) return null;
   if (Number(request.headers.get("Content-Length") ?? 0) > MAX_BODY) return null;
   try {
-    // The header may be missing or wrong, so the body itself is measured too.
-    const body = await request.arrayBuffer();
-    if (body.byteLength > MAX_BODY) return null;
-    return await new Response(body, { headers: { "Content-Type": typ } }).formData();
+    // The header may be missing or wrong, so the body is measured too, as it
+    // comes in: a huge one is dropped at the limit, not read whole first.
+    const czesci: Uint8Array[] = [];
+    let rozmiar = 0;
+    for await (const czesc of request.body ?? []) {
+      rozmiar += czesc.byteLength;
+      if (rozmiar > MAX_BODY) return null;
+      czesci.push(czesc);
+    }
+    return await new Response(new Blob(czesci), { headers: { "Content-Type": typ } }).formData();
   } catch {
     return null;
   }
@@ -134,7 +140,7 @@ function pola<P extends string>(form: FormData, formularz: Formularz<P>): Record
     if (wartosc && pole.wzor && !pole.wzor.test(wartosc)) return null;
     dane[nazwa] = wartosc;
   }
-  return formularz.sprawdz && !formularz.sprawdz(dane) ? null : dane;
+  return dane;
 }
 
 async function turnstile(token: string, secret: string, request: Request): Promise<boolean> {
@@ -196,6 +202,8 @@ export async function obsluz<P extends string>(context: { request: Request; env:
 
   const dane = pola(form, formularz);
   if (!dane) return blad("pola");
+  const niezgoda = formularz.sprawdz?.(dane);
+  if (niezgoda) return blad(niezgoda);
 
   // A missing setting is our fault, not the sender's: never a success.
   const secret = env.TURNSTILE_SECRET;

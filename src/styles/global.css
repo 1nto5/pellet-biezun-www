@@ -120,9 +120,9 @@
    9.9:1 (8.3:1), its hover 12.2:1, danger 7:1 (5.9:1), yellow 11.8:1.
 
    The rest of the switches a part of the page needs are set here too, as
-   properties its own rule reads: the drive's night sky (droga.css), the
-   light card under the packshots (index.astro, oferta.astro) and the grey
-   one under the cut-out pallet (oferta.astro).
+   properties its own rule reads: the drive's night sky (droga.css) and the
+   light card under the packshots (index.astro, Produkt.astro) and the
+   cut-out pallet (Produkt.astro).
    ------------------------------------------------------------------------ */
 html {
   --niebo-dol: #dfe9ef;
@@ -131,30 +131,33 @@ html {
   --karta-foto-odstep: 0;
 }
 /* The same values twice: for the reader's choice, and for the system's
-   when there is none (also without scripts). Change both together. */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --color-page: #16181a;
-  --color-sand: #24272a;
-  --color-ink: #f2f2ef;
-  --color-ink-soft: #b4b7b9;
-  --color-line: #4a4e52;
-  --color-link: #7fd65a;
-  --color-link-hover: #a6e78b;
-  --color-danger: #ff7b6e;
-  /* The ticked consent box: sign green is 2.6:1 on the dark page; this
-     is 5:1 and still dark enough for the browser's white tick. */
-  --color-accent: #3f9a1f;
-  --color-scrim: color-mix(in srgb, #000 70%, transparent);
-  --niebo-dol: #1d2b3a;
-  --niebo-srodek: #18212b;
-  /* The packshots' white, a little dimmed, so the card is not the
-     brightest thing on a dark page; with room round the bag, so it reads
-     as a card rather than a white photo. */
-  --karta-foto: #e4e4e0;
-  --karta-foto-odstep: 1;
+   when there is none (also without scripts). Change both together. On
+   screen only: paper is always the light theme. */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #16181a;
+    --color-sand: #24272a;
+    --color-ink: #f2f2ef;
+    --color-ink-soft: #b4b7b9;
+    --color-line: #4a4e52;
+    --color-link: #7fd65a;
+    --color-link-hover: #a6e78b;
+    --color-danger: #ff7b6e;
+    /* The ticked consent box: sign green is 2.6:1 on the dark page; this
+       is 5:1 and still dark enough for the browser's white tick. */
+    --color-accent: #3f9a1f;
+    --color-scrim: color-mix(in srgb, #000 70%, transparent);
+    --niebo-dol: #1d2b3a;
+    --niebo-srodek: #18212b;
+    /* The packshots' white, a little dimmed, so the card is not the
+       brightest thing on a dark page; with room round the bag, so it reads
+       as a card rather than a white photo. */
+    --karta-foto: #e4e4e0;
+    --karta-foto-odstep: 1;
+  }
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
     color-scheme: dark;
     --color-page: #16181a;
@@ -1916,6 +1919,7 @@ html[data-galeria] .lightbox img {
   }
   .skip-link,
   [data-menu-open],
+  [data-motyw],
   .pasek,
   .mapa,
   .btn,
@@ -1952,7 +1956,9 @@ html[data-galeria] .lightbox img {
   /* Boards, stickers and the drive's scene keep their colours: their white
      text would otherwise print white on white. */
   .sign,
+  .drogowskaz,
   .naklejka,
+  .promo-pasek,
   .pasek-zaliczki,
   .scena {
     -webkit-print-color-adjust: exact;

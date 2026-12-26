@@ -3,6 +3,7 @@
  * leaves the machine. Run with `bun test functions`.
  */
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { wyprzedane } from "../../src/data/produkty";
 import { onRequestPost as zamowienie } from "./zamowienie";
 import { onRequestPost as kontakt } from "./kontakt";
 
@@ -208,6 +209,27 @@ describe("zamówienie", () => {
 
   test("an oversized body is \"pola\"", async () => {
     await oczekujBledu(await wyslij(zamowienie, { ...zamowieniePola, smiec: "a".repeat(30_000) }), "pola", 400);
+    expect(wywolania).toHaveLength(0);
+  });
+
+  test("a huge body without a Content-Length is dropped at the limit, not read whole", async () => {
+    let kawalki = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(c) {
+        if (++kawalki > 1000) c.close();
+        else c.enqueue(new Uint8Array(10_000).fill(97));
+      },
+    });
+    const headers = { "Content-Type": "application/x-www-form-urlencoded" };
+    await oczekujBledu(await wyslij(zamowienie, {}, { body, headers }), "pola", 400);
+    expect(kawalki).toBeLessThan(10);
+    expect(wywolania).toHaveLength(0);
+  });
+
+  test("a sold-out product is \"wyprzedany\" and nothing is sent", async () => {
+    for (const produkt of wyprzedane) {
+      await oczekujBledu(await wyslij(zamowienie, { ...zamowieniePola, produkt }), "wyprzedany", 400);
+    }
     expect(wywolania).toHaveLength(0);
   });
 
@@ -489,7 +511,7 @@ describe("edge cases", () => {
   });
 
   test("the postal code is matched whole", async () => {
-    for (const kod of ["109-320", "09-3201", "x09-320"]) {
+    for (const kod of ["109-320", "09-3201", "x09-320", "093201", "x09320"]) {
       await oczekujBledu(await wyslij(zamowienie, { ...zamowieniePola, kod }), "pola", 400);
     }
   });
