@@ -5,7 +5,8 @@
  */
 import { nazwyProduktow, type ProduktId } from "../../src/data/produkty";
 import { BEZ_ZALICZEK } from "../../src/data/zaliczki";
-import { EMAIL, obsluz, type Env, type Formularz } from "../lib/formularz";
+import { EMAIL } from "../../src/lib/pola";
+import { obsluz, type Env, type Formularz } from "../lib/formularz";
 
 type PoleZamowienia = "produkt" | "ilosc" | "ulica" | "kod" | "miejscowosc" | "imie" | "telefon" | "email" | "uwagi";
 
