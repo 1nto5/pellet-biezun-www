@@ -2,6 +2,9 @@
 /* Tailwind reads every project file for class names; the sitemap's `filter`
    option in the config is not one, and would add unused rules to every page. */
 @source not "../../astro.config.mjs";
+/* Words of the comments and scripts that are class names too; no element has
+   them. */
+@source not inline("{border,container,contents,ease-out,filter,fixed,inline,invisible,outline,resize,ring,shadow,shrink,static,sticky,text-wrap,transform,transition,visible}");
 
 /* The fallback, sized to the real face so a swap does not reflow the text. */
 @font-face {
@@ -57,9 +60,8 @@
    theme redefines.
 
    Contrast on white: black 21:1, ink-soft 9.5:1, sign green 5.5:1 (white on
-   it the same). Black on brand green 11:1, on yellow 13.9:1. White on
-   asphalt 13:1, on truck red 5:1 (the home page's sticker; the red is
-   otherwise only in the drawings). Brand green is never behind white text.
+   it the same). Black on yellow 13.9:1. White on asphalt 13:1, on truck red
+   5:1 (the home page's sticker; the red is otherwise only in the drawings).
 
    `page`, `ink`, `sand` and `line` are the page, text, panel and hairline
    colours; `link` is the sign green as text, apart from the boards' green,
@@ -75,8 +77,6 @@
      fleet's photos. */
   --color-sign: #1d6a05;
   --color-sign-deep: #134803;
-  /* Accents only, black text on it. */
-  --color-brand: #2bd900;
   /* Stripes, arrows, the primary button. Black text on it. */
   --color-yellow: #ffcc00;
   /* The road, the footer. White text on it. */
@@ -108,7 +108,6 @@
   --text-2xl--line-height: 1.15;
   --text-3xl--line-height: 1.1;
   --text-4xl--line-height: 1.02;
-  --text-5xl--line-height: 0.98;
 }
 
 /* ---------------------------------------------------------------------------
@@ -257,9 +256,7 @@ body {
 @layer base {
   h1,
   h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
+  h3 {
     font-weight: 800;
     text-wrap: balance;
     letter-spacing: -0.02em;
@@ -418,10 +415,6 @@ main :where(p, address, dd, td) > a:not(.btn),
   z-index: -1;
   transform: skewX(-14deg);
 }
-.btn:hover {
-  color: var(--color-black);
-  text-decoration: none;
-}
 .btn:focus-visible {
   outline: none;
 }
@@ -439,8 +432,7 @@ main :where(p, address, dd, td) > a:not(.btn),
 }
 /* The outlined button stands on the page, so it takes the page's ink; the
    yellow one keeps black, on its yellow. */
-.btn-secondary,
-.btn-secondary:hover {
+.btn-secondary {
   color: var(--color-ink);
 }
 .btn-secondary::before {
@@ -660,10 +652,6 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
   text-transform: uppercase;
   text-decoration: none;
 }
-.marka:hover {
-  color: var(--color-ink);
-  text-decoration: none;
-}
 .marka-pellet {
   font-size: 1.85rem;
   letter-spacing: -0.035em;
@@ -716,9 +704,7 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
   border-bottom: 0.2rem solid transparent;
 }
 .nav-link:hover {
-  color: var(--color-white);
   border-bottom-color: var(--color-white);
-  text-decoration: none;
 }
 .nav-link[aria-current] {
   border-bottom-color: var(--color-yellow);
@@ -776,7 +762,6 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
   text-decoration-thickness: 2px;
 }
 .menu nav a:hover {
-  color: var(--color-white);
   text-decoration-color: currentColor;
 }
 .menu nav a[aria-current] {
@@ -806,12 +791,6 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
   margin-top: 2.5rem;
   margin-bottom: 0.6rem;
 }
-.prose h3 {
-  font-size: 1.2rem;
-  line-height: 1.3;
-  margin-top: 1.9rem;
-  margin-bottom: 0.4rem;
-}
 .prose > *:first-child {
   margin-top: 0;
 }
@@ -824,9 +803,6 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
 }
 .prose ul:where(:not([class])) {
   list-style: disc;
-}
-.prose ol:where(:not([class])) {
-  list-style: decimal;
 }
 .prose :where(ul, ol):where(:not([class])) li {
   margin: 0.3rem 0;
@@ -916,7 +892,6 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
   border-radius: 0.3em;
   background: var(--color-white);
   color: var(--color-red);
-  font-family: var(--font-display);
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -945,12 +920,10 @@ html:not([data-js]) :is(.menu-toggle, [data-motyw]) {
   text-decoration: none;
 }
 a.tablica:hover {
-  color: var(--color-white);
   background: var(--color-sign-deep);
   box-shadow:
     inset 0 0 0 0.2rem var(--color-sign-deep),
     inset 0 0 0 0.3rem var(--color-white);
-  text-decoration: none;
 }
 a.tablica:hover .tablica-nazwa {
   text-decoration: underline;
@@ -1015,7 +988,6 @@ a.tablica:hover .tablica-nazwa {
   text-decoration: none;
 }
 .wjazd-tel:hover {
-  color: var(--color-white);
   text-decoration: underline;
   text-decoration-thickness: 0.2rem;
 }
@@ -1038,11 +1010,6 @@ a.tablica:hover .tablica-nazwa {
   clip-path: polygon(0 0, calc(100% - var(--grot) + 0.1rem) 0, 100% 50%, calc(100% - var(--grot) + 0.1rem) 100%, 0 100%);
 }
 .drogowskaz > div > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
   padding: 1rem calc(var(--grot) + 0.75rem) 0.8rem 1.25rem;
   background: var(--color-sign);
   color: var(--color-white);
@@ -1092,15 +1059,6 @@ legend {
 textarea.input {
   min-height: 7rem;
   resize: vertical;
-}
-/* iOS draws a date field centred and shorter than the others. */
-input[type="date"].input {
-  appearance: none;
-  display: block;
-  text-align: start;
-}
-input[type="date"].input::-webkit-date-and-time-value {
-  text-align: start;
 }
 /* What is wrong with a field, under it (Formularz.astro). */
 .blad {
@@ -1589,10 +1547,6 @@ html:has(.lightbox[open]) {
 }
 .lightbox-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
   margin-top: 0.75rem;
 }
 /* Previous, the count, next and close, in one row under the photo. The
@@ -1689,7 +1643,6 @@ html:has(.lightbox[open]) {
   text-decoration-color: color-mix(in srgb, var(--color-white) 45%, transparent);
 }
 .site-footer a:hover {
-  color: var(--color-white);
   text-decoration-color: var(--color-yellow);
 }
 /* The column titles are headings, set like the footer's text. */

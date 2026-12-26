@@ -90,14 +90,6 @@ const DOJAZD_MAKS_KM = 25;
 
 // Popups are built from DOM nodes, not an HTML string, so a name with an
 // odd character cannot break the markup.
-function popup(...lines: (string | Node)[]): HTMLElement {
-  const box = document.createElement("div");
-  lines.forEach((line, i) => {
-    if (i > 0) box.append(document.createElement("br"));
-    box.append(line);
-  });
-  return box;
-}
 function strong(text: string): HTMLElement {
   const el = document.createElement("strong");
   el.textContent = text;
@@ -287,9 +279,12 @@ export async function narysujMape(el: HTMLElement): Promise<void> {
     iconAnchor: [bok / 2, czubek],
     popupAnchor: [0, -czubek - 10],
   });
+  const dymekMagazynu = document.createElement("div");
+  const br = () => document.createElement("br");
+  dymekMagazynu.append(strong(`Magazyn ${magazyn.nazwa}`), br(), magazyn.adres, br(), link(magazyn.telHref, `tel.\u00a0${magazyn.tel.replace(/ /g, "\u00a0")}`));
   L.marker(naMagazynie, { icon, title: `Magazyn ${magazyn.nazwa}`, alt: `Magazyn ${magazyn.nazwa}` })
     .addTo(map)
-    .bindPopup(popup(strong(`Magazyn ${magazyn.nazwa}`), magazyn.adres, link(magazyn.telHref, `tel.\u00a0${magazyn.tel.replace(/ /g, "\u00a0")}`)));
+    .bindPopup(dymekMagazynu);
 
   /** The view the map opens with: everything drawn, or the warehouse alone. */
   const calyWidok = (plynnie: boolean) => {

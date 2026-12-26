@@ -14,8 +14,7 @@ export const maPodstrone = (m: Miejsce): m is MiejsceZPodstrona => m.podstrona !
  */
 export function dopisek(m: Miejsce): { tekst: string; drobny: boolean } | undefined {
   if (!m.dopisek) return undefined;
-  const bare = m.dopisek.replace(/^\((.*)\)$/, "$1");
-  if (bare === "czasem" || bare === "rzadziej") return { tekst: `(${bare})`, drobny: true };
+  if (m.dopisek === "czasem" || m.dopisek === "rzadziej") return { tekst: `(${m.dopisek})`, drobny: true };
   return { tekst: m.dopisek, drobny: false };
 }
 

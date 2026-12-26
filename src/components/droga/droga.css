@@ -246,14 +246,11 @@
 
 .rig {
   position: absolute;
-  left: var(--x0);
+  /* Driving off (`--odjazd`), the truck leaves by the left edge, 5 units
+     past it. */
+  left: calc(var(--x0) - var(--odjazd, 0) * (var(--x0) + 65 * var(--u)));
   bottom: calc(3 * var(--u));
   width: calc(60 * var(--u));
-}
-/* Driving off (`--odjazd`), the truck leaves by the left edge, 5 units past
-   it. */
-.rig-auto {
-  left: calc(var(--x0) - var(--odjazd, 0) * (var(--x0) + 65 * var(--u)));
 }
 /* The truck's shadow on the road: a soft ellipse under its whole length. */
 .auto-cien {
@@ -336,7 +333,6 @@
   }
   .kadr .scena {
     aspect-ratio: 3 / 1;
-    --uh: 2;
     --uw: 0.9;
   }
 }
@@ -406,7 +402,6 @@
   html[data-js] .stop[data-przyjazd] .kadr .scena {
     aspect-ratio: auto;
     height: var(--scena-h);
-    --uh: 2;
     --uw: var(--scena-uw);
   }
   /* The moving parts keep layers of their own whether the drive plays or

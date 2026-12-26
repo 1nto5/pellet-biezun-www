@@ -12,7 +12,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && tsc -p functions --noEmit && bun test functions src",
-    "astro": "astro",
     "indexnow": "bun scripts/indexnow.mjs"
   },
   "dependencies": {

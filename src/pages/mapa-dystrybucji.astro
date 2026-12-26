@@ -13,17 +13,14 @@ import {
   miejsca,
   podstronyPoOdleglosci,
   wojewodztwa,
-  miejsceHref,
   odlegloscKm,
 } from "../data/miejsca";
 
 // Every town by voivodeship, nearest first.
-const grupy = wojewodztwa
-  .map((w) => ({
-    wojewodztwo: w,
-    miejsca: miejsca.filter((m) => m.wojewodztwo === w).sort((a, b) => odlegloscKm(a) - odlegloscKm(b)),
-  }))
-  .filter((g) => g.miejsca.length > 0);
+const grupy = wojewodztwa.map((w) => ({
+  wojewodztwo: w,
+  miejsca: miejsca.filter((m) => m.wojewodztwo === w).sort((a, b) => odlegloscKm(a) - odlegloscKm(b)),
+}));
 
 // Some villages of the place index (src/data/indeks) are named exactly like
 // one of the towns above: ten are "Kozłowo". The search confirms a town
@@ -84,7 +81,7 @@ const dublety = [...new Set(miejsca.flatMap((m) => [nazwaWlasna(m), pelnaNazwa(m
         {
           podstronyPoOdleglosci.map((m) => (
             <li>
-              <Tablica miejsce={m} href={miejsceHref(m)} />
+              <Tablica miejsce={m} />
             </li>
           ))
         }

@@ -38,7 +38,7 @@ function typografia(text: string): string {
     .replace(/\b(\d{3}) (\d{3}) (\d{3})\b/g, `$1${NBSP}$2${NBSP}$3`)
     .replace(
       /(?<![\p{L}\d])(\d{2}-\d{3}|\d{1,2}:\d{2}–\d{1,2}:\d{2}|\d+(?:,\d+)?–\d+(?:,\d+)?|e-mail\p{Ll}*)(?![\p{L}\d])/gu,
-      (t) => CALOSC(t),
+      CALOSC,
     );
 }
 

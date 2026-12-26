@@ -22,14 +22,8 @@ import { firma, addressLine } from "../data/firma";
     <div class="prose">
       <h2>Administrator danych</h2>
       <p>
-        Administratorem danych osobowych jest {firma.legalName}, {addressLine()}{firma.nip && `, NIP ${firma.nip}`}.
-        Kontakt w sprawie danych: {
-          firma.email && (
-            <>
-              <a href={`mailto:${firma.email}`}>{firma.email}</a>,{" "}
-            </>
-          )
-        }tel. {firma.phone.label}.
+        Administratorem danych osobowych jest {firma.legalName}, {addressLine()}, NIP {firma.nip}.
+        Kontakt w sprawie danych: <a href={`mailto:${firma.email}`}>{firma.email}</a>, tel. {firma.phone.label}.
       </p>
 
       <h2>Jakie dane i po co</h2>

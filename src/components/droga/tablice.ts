@@ -8,8 +8,7 @@
  * their posts so the truck never covers them, and the last one is gone
  * before the customer's house comes into view.
  */
-import { podstrony, odlegloscKm, wStrefieDarmowej } from "../../data/miejsca";
-import type { MiejsceZPodstrona } from "../../data/miejsca";
+import { podstronyPoOdleglosci, wStrefieDarmowej } from "../../data/miejsca";
 import { KM_DOJAZD, CZAS, stanAt, czasKm } from "./trasa";
 
 /** Towns on one direction board. */
@@ -32,11 +31,7 @@ export interface Tablica {
  * windows, and on short ones the boards stay hidden until the truck moves
  * (droga.css).
  */
-const miastaWStrefie = podstrony
-  .filter(wStrefieDarmowej)
-  .map((m: MiejsceZPodstrona) => ({ nazwa: m.nazwa, km: odlegloscKm(m) }))
-  .sort((a, b) => a.km - b.km)
-  .map(({ nazwa }) => ({ nazwa }));
+const miastaWStrefie = podstronyPoOdleglosci.filter(wStrefieDarmowej);
 
 export const tablice: Tablica[] = (() => {
   const rzedy: Tablica["miasta"][] = [];

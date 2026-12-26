@@ -8,7 +8,7 @@ import Pasy from "../components/Pasy.astro";
 import Produkt from "../components/Produkt.astro";
 import { firma, addressLine } from "../data/firma";
 import { orderLink, strony } from "../data/nav";
-import { produkty, produktHref, cenyNota, opisOferty } from "../data/oferta";
+import { produkty, produktHref, cenyNota, opisOferty, wylicz } from "../data/oferta";
 import { ZASADA_DOSTAWY } from "../data/miejsca";
 import { flota, udzial, szczegolyLabel } from "../data/flota";
 
@@ -17,8 +17,7 @@ import { flota, udzial, szczegolyLabel } from "../data/flota";
  * certyfikat i badania" with a test report, "Parametry i certyfikat" without.
  */
 function zawartoscStrony(p: (typeof produkty)[number]): string {
-  const czesci = ["Parametry", ...(p.certyfikat ? ["certyfikat"] : []), ...(p.dokument ? ["badania"] : [])];
-  return czesci.length < 2 ? czesci.join("") : `${czesci.slice(0, -1).join(", ")} i ${czesci.at(-1)}`;
+  return wylicz(["Parametry", ...(p.certyfikat ? ["certyfikat"] : []), ...(p.dokument ? ["badania"] : [])]);
 }
 
 /**

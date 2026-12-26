@@ -13,7 +13,7 @@
  */
 import type { ImageMetadata } from "astro";
 import fotoIveco from "../assets/flota/iveco.png";
-import fotoVolvoFm from "../assets/flota/volvo-fm.png";
+import fotoVolvoFm from "../assets/droga/auto-fm.png";
 import fotoVolvoFh from "../assets/flota/volvo-fh.png";
 
 export interface Auto {

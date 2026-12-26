@@ -4,9 +4,7 @@
  * checks, so nothing here is ever retyped on a page.
  *
  * Name, address, coordinates and phone are the client's. What is not known or
- * not confirmed yet is marked TODO(produkcja). A value that is not known is
- * left out (undefined), and the pages show nothing in its place rather than a
- * made-up one.
+ * not confirmed yet is marked TODO(produkcja).
  * `href` of a phone is never written by hand: `phone()` builds it from the label.
  */
 import type { Geo } from "../lib/geo";
@@ -52,7 +50,7 @@ export const firma = {
    * The tax number, after the registered name. On the VAT white list
    * (2026-10-05); the owner confirmed it on 2026-12-10.
    */
-  nip: "511-008-94-17" as string | undefined,
+  nip: "511-008-94-17",
   description:
     "Pellet opałowy w workach 15 kg. Dowozimy własnymi autami z windą, dostawa gratis. Odbiór w magazynie we Władysławowie.",
   address: {
@@ -65,7 +63,7 @@ export const firma = {
   geo: { lat: 52.9281292, lng: 19.8770384 } satisfies Geo,
   phone: phone("792 360 360"),
   /** Shown in the footer, the privacy policy, the JSON-LD and llms.txt. Forwarded to the client's mailbox. */
-  email: "kontakt@pelletbiezun.pl" as string | undefined,
+  email: "kontakt@pelletbiezun.pl",
   // From the company's Google Business Profile (2026-10-01).
   // TODO(produkcja): confirm the hours with the client.
   hours: [
@@ -100,7 +98,8 @@ export const firma = {
 export const firmaId = `${absoluteUrl("/")}#firma`;
 
 /** "Władysławowo 10, 09-320 Bieżuń" */
-export function addressLine(a: PostalAddress = firma.address): string {
+export function addressLine(): string {
+  const a = firma.address;
   return `${a.street}, ${a.postalCode} ${a.city}`;
 }
 

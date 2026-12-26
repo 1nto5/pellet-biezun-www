@@ -17,7 +17,6 @@ import { firma, firmaId } from "../data/firma";
 import { miejsca } from "../data/miejsca";
 import { wSprzedazy } from "../data/oferta";
 import { breadcrumbsFor } from "../data/nav";
-import { przedStartem } from "../data/strona";
 import { isPreview } from "../lib/env";
 import { nazwaWlasna } from "../lib/miejsce";
 import { href, absoluteUrl } from "../lib/url";
@@ -32,7 +31,7 @@ import fontLatinExt from "@fontsource-variable/league-spartan/files/league-spart
 interface Props {
   /** Left out on the home page, whose title says what the company offers, then its name. */
   title?: string;
-  description?: string;
+  description: string;
   /** Extra JSON-LD objects for this page, e.g. FAQPage. */
   jsonLd?: Record<string, unknown>[];
   /** A page that is not a page of the site, like the 404: no canonical address, never indexed. */
@@ -45,8 +44,7 @@ const { title, description, jsonLd = [], noindex: pageNoindex = false, podglad }
 
 const canonical = pageNoindex ? undefined : new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title ? `${title} | ${firma.name}` : `Pellet opałowy z dostawą gratis | ${firma.name}`;
-const desc = description ?? firma.description;
-const noindex = pageNoindex || przedStartem || isPreview;
+const noindex = pageNoindex || isPreview;
 
 const og = await getImage({ src: ogSource, width: 1200, height: 630, format: "jpg" });
 const firmaOgUrl = new URL(og.src, Astro.site);
@@ -69,7 +67,7 @@ const localBusiness = {
   telephone: firma.phone.href.replace("tel:", ""),
   email: firma.email,
   // Digits alone: the dashes are only how Polish prints the number.
-  taxID: firma.nip?.replace(/\D/g, ""),
+  taxID: firma.nip.replace(/\D/g, ""),
   priceRange: `${najtaniej === najdrozej ? najtaniej : `${najtaniej}–${najdrozej}`} zł za paletę`,
   address: {
     "@type": "PostalAddress",
@@ -121,12 +119,12 @@ const structuredData = [localBusiness, ...(breadcrumbList ? [breadcrumbList] : [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Both themes, so the browser may paint dark before the stylesheet says which (global.css sets `color-scheme`). -->
+    {/* Both themes, so the browser may paint dark before the stylesheet says which (global.css sets `color-scheme`). */}
     <meta name="color-scheme" content="light dark" />
-    <!-- The page's colour for the browser's own bars, light and dark (global.css: `--color-page`). -->
+    {/* The page's colour for the browser's own bars, light and dark (global.css: `--color-page`). */}
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)" />
-    <!-- The reader's light or dark choice (Header.astro), set before anything is painted, so a dark page never opens white. -->
+    {/* The reader's light or dark choice (Header.astro), set before anything is painted, so a dark page never opens white. */}
     <script is:inline>
       try {
         const motyw = localStorage.getItem("motyw");
@@ -138,18 +136,18 @@ const structuredData = [localBusiness, ...(breadcrumbList ? [breadcrumbList] : [
       } catch (e) {}
     </script>
     <title>{fullTitle}</title>
-    <meta name="description" content={desc} />
+    <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
-    <!-- The .ico for browsers and tools that ask for no other; the SVG for the rest. -->
+    {/* The .ico for browsers and tools that ask for no other; the SVG for the rest. */}
     <link rel="icon" href={href("/favicon.ico")} sizes="32x32" />
     <link rel="icon" href={href("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
     <link rel="sitemap" href={href("/sitemap-index.xml")} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={desc} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content="pl_PL" />
@@ -164,7 +162,7 @@ const structuredData = [localBusiness, ...(breadcrumbList ? [breadcrumbList] : [
         <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
       ))
     }
-    <!-- Tells the CSS that scripts run, before the first paint: the drive on the home page reserves its scroll length only then. -->
+    {/* Tells the CSS that scripts run, before the first paint: the drive on the home page reserves its scroll length only then. */}
     <script is:inline>document.documentElement.setAttribute("data-js", "");</script>
   </head>
   <body class="flex min-h-svh flex-col">

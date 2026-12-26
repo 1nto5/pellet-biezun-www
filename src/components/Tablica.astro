@@ -4,16 +4,15 @@
  * name. `.tablica` in global.css.
  */
 import NazwaMiejsca from "./NazwaMiejsca.astro";
-import type { Miejsce } from "../data/miejsca";
+import { miejsceHref, type MiejsceZPodstrona } from "../data/miejsca";
 
 interface Props {
-  miejsce: Miejsce;
-  href: string;
+  miejsce: MiejsceZPodstrona;
 }
 
-const { miejsce, href } = Astro.props;
+const { miejsce } = Astro.props;
 ---
 
-<a href={href} class="sign tablica">
+<a href={miejsceHref(miejsce)} class="sign tablica">
   <span class="tablica-nazwa"><NazwaMiejsca miejsce={miejsce} /></span>
 </a>

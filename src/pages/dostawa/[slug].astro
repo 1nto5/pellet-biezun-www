@@ -24,7 +24,7 @@ import {
   poDrodze,
   type MiejsceZPodstrona,
 } from "../../data/miejsca";
-import { produkty, produktHref, cenyLabel, paletaLabel, cenyNota, cenaOd, cenyPrzedPromocjaLabel } from "../../data/oferta";
+import { produkty, produktHref, cenyLabel, paletaLabel, cenyNota, cenaOd, cenyPrzedPromocjaLabel, wylicz } from "../../data/oferta";
 import { distanceKm } from "../../lib/geo";
 import { maPodstrone, nazwaWlasna, pelnaNazwa } from "../../lib/miejsce";
 import { absoluteUrl } from "../../lib/url";
@@ -47,7 +47,7 @@ const km = odlegloscKm(miejsce);
 const mijane = poDrodze(miejsce).map(nazwaWlasna);
 const poDrodzeZdanie =
   mijane.length > 0 &&
-  ` Po drodze ${mijane.length === 1 ? "jest" : "są"} ${new Intl.ListFormat("pl", { type: "conjunction" }).format(mijane)}, tam też dowozimy.`;
+  ` Po drodze ${mijane.length === 1 ? "jest" : "są"} ${wylicz(mijane)}, tam też dowozimy.`;
 
 // Nearest to the warehouse first.
 const okolica = miejsca
@@ -190,7 +190,6 @@ const usluga = {
     text-underline-offset: 0.15em;
   }
   .okolica a:hover {
-    color: inherit;
     text-decoration-thickness: 2px;
   }
 </style>

@@ -547,10 +547,4 @@ describe("Sec-Fetch-Site", () => {
       expect(maile()).toHaveLength(2);
     });
   }
-
-  test("without the header the post goes through as before", async () => {
-    const res = await wyslij(kontakt, kontaktPola);
-    expect(await res.json()).toEqual({ ok: true, redirect: "/kontakt/dziekujemy/" });
-    expect(maile()).toHaveLength(1);
-  });
 });

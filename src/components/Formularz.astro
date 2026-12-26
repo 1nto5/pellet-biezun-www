@@ -34,7 +34,7 @@
  * with the fields emptied. A note above the fields says so.
  *
  * The script checks the fields itself, by the browser's own rules (required,
- * type, pattern, min) and by the Pages Function's where those are stricter
+ * type, pattern) and by the Pages Function's where those are stricter
  * (`src/lib/pola.ts`: spaces alone are an empty field, an e-mail address
  * needs its dot), and writes what is wrong in Polish under each field, all
  * at once, then takes the reader to the first: the browser's bubbles
@@ -190,7 +190,6 @@ const { action, submitLabel, purpose, consent = false } = Astro.props;
     if (puste) return pole.type === "checkbox" ? "Zaznacz zgodę, żeby wysłać wiadomość." : "Uzupełnij to pole.";
     const zlyEmail = pole.type === "email" && (v.typeMismatch || (wartosc && !EMAIL.test(wartosc)));
     if (zlyEmail) return "Wpisz adres e-mail, np. jan.kowalski@poczta.pl.";
-    if (v.rangeUnderflow) return pole.dataset.blad ?? "Wybierz dzisiejszą lub późniejszą datę.";
     if (v.patternMismatch) return pole.dataset.blad ?? "Sprawdź, czy wszystko jest wpisane poprawnie.";
     return v.valid ? "" : "Sprawdź, czy wszystko jest wpisane poprawnie.";
   }
@@ -323,15 +322,14 @@ const { action, submitLabel, purpose, consent = false } = Astro.props;
     });
 
     form.addEventListener("submit", (event) => {
+      event.preventDefault();
       ucisz();
       const zle = pola.filter((p) => komunikat(p));
       for (const p of pola) pokaz(p);
       if (zle.length) {
-        event.preventDefault();
         zle[0]!.focus();
         return;
       }
-      event.preventDefault();
       if (form.dataset.live === "true") {
         void wyslij(form);
         return;

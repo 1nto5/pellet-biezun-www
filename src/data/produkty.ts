@@ -8,8 +8,7 @@
  *
  * The id is sent with the order form; keep it stable once orders come in.
  *
- * The Wielbark pellet's name states its origin with "IKEA": the client's wish,
- * decided by the owner on 2026-10-12. The IKEA logo is still never used.
+ * Why the Wielbark pellet's name says "IKEA": `oferta.ts`.
  */
 export const nazwyProduktow = {
   hiton: "Pellet HITON",
