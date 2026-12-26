@@ -154,7 +154,7 @@ const { action, submitLabel, purpose, consent = false } = Astro.props;
     formularzeWlaczone && (
       <>
         <template data-blad="pola">Sprawdź pola formularza i spróbuj ponownie.</template>
-        <template data-blad="wyprzedany">Ten pellet jest już wyprzedany. Odśwież stronę i wybierz inny.</template>
+        <template data-blad="wyprzedany">Ten pellet jest już wyprzedany. Wybierz inny.</template>
         <template data-blad="turnstile">
           Nie udało się potwierdzić, że nie jesteś robotem. Spróbuj ponownie albo zadzwoń:
           <a href={firma.phone.href}>{firma.phone.label}</a>.

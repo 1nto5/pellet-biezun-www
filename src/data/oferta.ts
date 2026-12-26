@@ -253,8 +253,8 @@ export const wSprzedazy = produkty.filter((p) => !p.wyprzedany);
 /** "/oferta/pellet-hiton/": the product's own page, with the site's base. */
 export const produktHref = (p: Produkt) => href(`/oferta/${p.slug}/`);
 
-/** "Pellet HITON: cena, parametry, dostawa": the product page's title, before the site's name. */
-export const tytulStrony = (p: Produkt) => `${p.naglowek}: cena, parametry, dostawa`;
+/** "Pellet HITON: cena, parametry, dostawa": the product page's title, before the site's name; a sold-out product has only the parameters to offer. */
+export const tytulStrony = (p: Produkt) => `${p.naglowek}: ${p.wyprzedany ? "parametry" : "cena, parametry, dostawa"}`;
 
 /**
  * The product page's description: "Pellet opałowy HITON w workach 15 kg,

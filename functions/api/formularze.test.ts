@@ -3,7 +3,7 @@
  * leaves the machine. Run with `bun test functions`.
  */
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { wyprzedane } from "../../src/data/produkty";
+import { wyprzedane, type ProduktId } from "../../src/data/produkty";
 import { onRequestPost as zamowienie } from "./zamowienie";
 import { onRequestPost as kontakt } from "./kontakt";
 
@@ -55,7 +55,11 @@ const prawdziwyFetch = globalThis.fetch;
 const prawdziwyError = console.error;
 const prawdziwyWarn = console.warn;
 
+// The tests do not depend on what is sold out today: each starts with nothing sold out.
+const wyprzedaneWTescie = wyprzedane as Set<ProduktId>;
+
 beforeEach(() => {
+  wyprzedaneWTescie.clear();
   wywolania = [];
   turnstileOk = true;
   resendStatusy = [];
@@ -227,9 +231,8 @@ describe("zamówienie", () => {
   });
 
   test("a sold-out product is \"wyprzedany\" and nothing is sent", async () => {
-    for (const produkt of wyprzedane) {
-      await oczekujBledu(await wyslij(zamowienie, { ...zamowieniePola, produkt }), "wyprzedany", 400);
-    }
+    wyprzedaneWTescie.add("lava");
+    await oczekujBledu(await wyslij(zamowienie, { ...zamowieniePola, produkt: "lava" }), "wyprzedany", 400);
     expect(wywolania).toHaveLength(0);
   });
 
