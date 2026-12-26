@@ -94,6 +94,7 @@ export interface Produkt {
   marka: string;
   podtytul: string;
   opis: string;
+  /** All are 15 kg, and the descriptions of the home page and the offer say so for all at once. */
   workiKg: number;
   workowNaPalecie: number;
   kgNaPalecie: number;
